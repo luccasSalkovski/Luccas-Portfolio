@@ -1,117 +1,2190 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luccas Magnabosco Salkovski, projects</title>
-<meta name="claude:search" content="Project portfolio of Luccas Magnabosco Salkovski. It presents a thesis and Python app for law enforcement shift scheduling with integer programming, with an interactive example roster. Clean layout with a colour-coded schedule grid.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap">
-<style>
-:root{--bg:#f6f8f7;--card:#fff;--ink:#14231c;--soft:#52645b;--line:#d5ded9;--green:#256b2a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101915;--card:#18241f;--ink:#e8f0eb;--soft:#a3b5ab;--line:#2d3e35;--green:#7ecb83;--on:#0f1d12}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#101915;--card:#18241f;--ink:#e8f0eb;--soft:#a3b5ab;--line:#2d3e35;--green:#7ecb83;--on:#0f1d12}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif}
-.w{max-width:1040px;margin:auto;padding:0 22px}
-a{color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0}
-nav a{text-decoration:none;margin-left:20px;color:var(--ink)}
-h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
-h2{font-size:1.8rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
-h3{font-size:1.1rem;margin:0 0 4px}
-p{max-width:68ch;color:var(--soft);margin:0 0 14px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:40px 0 60px}
-.btn{display:inline-block;background:var(--green);color:var(--on);padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:700}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
-th,td{padding:4px 8px;border:1px solid var(--line)}
-#roster td{background:var(--card);padding:0}
-#roster button{all:unset;display:block;width:100%;text-align:center;cursor:pointer;color:#14231c;font-weight:700;padding:3px 0}
-#roster button:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
-#roster .dim{opacity:.15}
-figcaption{font-size:.9rem;color:var(--soft);margin-top:10px;min-height:3em}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:28px}
-.cols div{border-top:3px solid var(--green);padding-top:12px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;overflow-x:auto;font-size:.85rem}
-footer{padding:36px 0;border-top:1px solid var(--line)}
-@media(max-width:800px){.hero{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luccas Salkovski — Operations Research & Applied Software</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            emeraldbrand: {
+              DEFAULT: '#2E7D32',
+              hover: '#1B5E20',
+              soft: '#ECFDF5',
+              border: '#A7F3D0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS (with auto-render) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --canvas: #FAFAFA;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --accent: #2E7D32;
+      --accent-hover: #1B5E20;
+      --accent-soft: #ECFDF5;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Dark code scrollbar */
+    .code-scroll::-webkit-scrollbar-track { background: #0F172A; }
+    .code-scroll::-webkit-scrollbar-thumb { background: #334155; }
+    .code-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* Syntax Highlighting for Python Code */
+    .py-kw { color: #C084FC; font-weight: 500; }
+    .py-str { color: #86EFAC; }
+    .py-com { color: #64748B; font-style: italic; }
+    .py-num { color: #FDBA74; }
+    .py-fn { color: #60A5FA; }
+    .py-cls { color: #FDE047; }
+    .py-bi { color: #38BDF8; }
+
+    /* KaTeX display polish */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0;
+      margin: 0.5rem 0 !important;
+    }
+
+    /* Subtle officer badge dim interaction */
+    .officer-cell {
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+    .officer-dimmed {
+      opacity: 0.22;
+      filter: grayscale(40%);
+    }
+    .officer-highlighted {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 2px #0F172A;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Toast transition */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Heatmap cell hover */
+    .hm-cell {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .hm-cell:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2px #0F172A;
+      z-index: 10;
+      position: relative;
+    }
+  </style>
 </head>
-<body>
-<div class="w">
-<nav><strong>Luccas Magnabosco Salkovski</strong><span><a href="#thesis">Thesis</a><a href="#app">App</a><a href="#results">Results</a><a href="#contact">Contact</a></span></nav>
+<body class="bg-[#FAFAFA] text-[#0F172A] antialiased selection:bg-[#ECFDF5] selection:text-[#1B5E20]">
 
-<header class="hero">
-<div>
-<h1>Fairer shift rosters, built with optimization</h1>
-<p>My production engineering thesis at the Federal University of Paraná (UFPR): an integer programming model and desktop app that schedule law enforcement officers hour by hour across work posts.</p>
-<a class="btn" href="#thesis">Explore the project</a>
-</div>
-<figure style="margin:0">
-<div class="scroll"><table id="roster" aria-label="Example daily roster"></table></div>
-<figcaption id="cap" aria-live="polite">Example roster from the thesis. Select an officer to follow their day.</figcaption>
-</figure>
-</header>
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY MINIMAL HEADER                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Left: Monogram + Name -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-[#2E7D32] group-hover:bg-[#1B5E20] transition-colors flex items-center justify-center text-white font-semibold text-sm tracking-tight shadow-sm">
+            LS
+          </div>
+          <div class="flex flex-col">
+            <span class="font-semibold text-slate-900 text-sm leading-tight">Luccas Salkovski</span>
+            <span class="text-[11px] text-slate-500 hidden sm:block leading-tight">Production Engineering · UFPR</span>
+          </div>
+        </a>
 
-<section id="thesis">
-<h2>Mathematical Modeling High-Frequency Work-Rest Cycles in Law Enforcement Scheduling</h2>
-<p>With Alexandre Checoli Choueiri, Department of Production Engineering, UFPR.</p>
-<p>Most scheduling research assigns 8 or 12 hour shifts and days off. This work looks inside the shift: who stands at which post each hour, when rotations are fast and some posts are more tiring than others.</p>
-<div class="cols">
-<div><h3>Coverage</h3><p>Mandatory posts stay staffed unless closed. Flexible posts can be left empty when the team is short.</p></div>
-<div><h3>Ergonomics</h3><p>Nobody takes the same post two hours in a row, consecutive work is limited, and demanding transitions are penalized.</p></div>
-<div><h3>Fairness</h3><p>The objective balances total hours, daily hours and time spent on specific posts.</p></div>
-</div>
-</section>
+        <!-- Center: Nav Links -->
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+          <a href="#projects" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors">Projects</a>
+          <a href="#thesis" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors">Thesis</a>
+          <a href="#model" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors">Math Model</a>
+          <a href="#demo" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors">Live Demo</a>
+          <a href="#benchmarks" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors">Benchmarks</a>
+          <a href="#code" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors">Code</a>
+        </nav>
 
-<section id="app">
-<h2>The scheduling app</h2>
-<p>A Python desktop tool, so people with no solver experience can generate a roster. It uses Tkinter for the interface and PySCIPOpt (SCIP) for optimization.</p>
-<div class="cols">
-<div><h3>Set up the day</h3><p>Choose team size, posts, hours, days, time limit and the weight of each goal.</p></div>
-<div><h3>Handle surprises</h3><p>Close posts at given times or lock a particular officer into a slot.</p></div>
-<div><h3>Read the result</h3><p>A colour-coded schedule, hours per officer and per post, and solver details such as the optimality gap.</p></div>
-</div>
-<h3 style="margin-top:32px">From the model: no repeated post</h3>
-<pre><code>for i in I:
-    for j in J:
-        for t in range(1, num_time_slots):
+        <!-- Right: Contact Button & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button onclick="openContactModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-sm font-medium transition-colors shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Contact
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Projects</a>
+        <a href="#thesis" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Thesis</a>
+        <a href="#model" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Math Model</a>
+        <a href="#demo" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Live Demo</a>
+        <a href="#benchmarks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Benchmarks</a>
+        <a href="#code" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Code</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================== -->
+    <!-- 2. PORTFOLIO HERO & MODULAR PROJECT INDEX                             -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-slate-200">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-xs mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#2E7D32]"></span>
+          Department of Production Engineering · UFPR · Curitiba, Brazil
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12] mb-5">
+          Optimization, Mathematical Modeling &amp; Applied Software
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed mb-8">
+          Welcome to the project showcase of <strong class="font-semibold text-slate-900">Luccas Magnabosco Salkovski</strong> — focused on operations research, human-centered ergonomics, and decision-support tools. Starting with his featured undergraduate thesis and standalone Python desktop application.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#thesis" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-sm font-medium transition-colors shadow-sm">
+            Explore Featured Case Study
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#demo" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-medium transition-colors">
+            Launch Interactive Demo
+          </a>
+        </div>
+      </div>
+
+      <!-- Modular Project Index -->
+      <div class="mt-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-500">Selected Projects</h2>
+          <p class="text-xs text-slate-500">Modular index — easily expandable as new research &amp; engineering builds are added.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 01: Featured Active -->
+          <a href="#thesis" class="group relative bg-white rounded-xl border-2 border-[#2E7D32]/70 hover:border-[#2E7D32] p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-semibold text-[#2E7D32] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full">01 · FEATURED</span>
+                <svg class="w-4 h-4 text-[#2E7D32] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <h3 class="font-semibold text-slate-900 text-lg mb-2 group-hover:text-[#1B5E20] transition-colors">
+                01 · Law Enforcement Scheduling
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                High-frequency work-rest cycle integer programming model (PySCIPOpt) and standalone Tkinter GUI.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Integer Programming</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Python</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">PySCIPOpt</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Tkinter</span>
+            </div>
+          </a>
+
+          <!-- Card 02: Upcoming Placeholder -->
+          <div class="bg-slate-50/70 rounded-xl border border-dashed border-slate-300 p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-medium text-slate-400">02 · UPCOMING</span>
+              <h3 class="font-semibold text-slate-500 text-lg mt-3 mb-2">
+                02 · Upcoming Project
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Reserved slot for future operations research or software engineering case study.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-dashed border-slate-200 text-xs font-mono text-slate-400">
+              Status: Planned
+            </div>
+          </div>
+
+          <!-- Card 03: Upcoming Placeholder -->
+          <div class="bg-slate-50/70 rounded-xl border border-dashed border-slate-300 p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-medium text-slate-400">03 · UPCOMING</span>
+              <h3 class="font-semibold text-slate-500 text-lg mt-3 mb-2">
+                03 · Upcoming Project
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Reserved slot for future data science, analytics, or automation build.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-dashed border-slate-200 text-xs font-mono text-slate-400">
+              Status: Planned
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. FLAGSHIP CASE STUDY — THESIS OVERVIEW                              -->
+    <!-- ===================================================================== -->
+    <section id="thesis" class="py-16 sm:py-20 border-b border-slate-200">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2E7D32]">Flagship Case Study · Thesis</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-2 mb-4 max-w-4xl">
+          Mathematical Modeling High-Frequency Work-Rest Cycles in Law Enforcement Scheduling
+        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm text-slate-600">
+          <span><strong class="text-slate-900">Luccas Magnabosco Salkovski</strong> &amp; <strong class="text-slate-900">Alexandre Checoli Choueiri</strong></span>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <span>Department of Production Engineering, Federal University of Paraná (UFPR), Curitiba, Brazil</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-2 text-xs font-mono text-slate-500">
+          <button onclick="copyText('Luccasmagnabosco@gmail.com', 'Email copied to clipboard')" class="hover:text-[#2E7D32] underline decoration-slate-300 underline-offset-2 transition-colors">Luccasmagnabosco@gmail.com</button>
+          <span>·</span>
+          <button onclick="copyText('alexandrechecoli@ufpr.br', 'Co-author email copied')" class="hover:text-[#2E7D32] underline decoration-slate-300 underline-offset-2 transition-colors">alexandrechecoli@ufpr.br</button>
+        </div>
+      </div>
+
+      <!-- Abstract Panel -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-xs mb-8">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">Abstract</h3>
+        <p class="text-slate-700 leading-relaxed text-[15px]">
+          The scheduling of law enforcement personnel involves complex variables, particularly when adapting to non-traditional, highly dynamic work environments. This thesis addresses a micro-level scheduling problem featuring high-frequency work-rest cycles across multiple fixed posts with varying ergonomic demands. We propose an <strong>Integer Programming (IP)</strong> model that prioritizes equity, fairness, and personnel well-being by restricting consecutive deployments to high-strain posts and enforcing necessary rest periods. Implemented using <strong>Python</strong> and the <strong>PySCIPOpt</strong> library alongside a standalone desktop GUI, computational results demonstrate practical applicability—consistently returning optimal solutions for short-term planning horizons of one to three days, and identifying mathematical boundaries for generating full weekly (7-day) rosters. Ultimately, this approach mitigates cumulative physical stress and mental exhaustion, ensuring a high level of operational readiness across the team.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100">
+          <span class="text-xs font-medium text-slate-500">Keywords:</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Personnel Scheduling</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Law Enforcement</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Ergonomics</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Integer Programming</span>
+        </div>
+      </div>
+
+      <!-- 4 KPI Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-[#2E7D32]">&lt; 60 s</div>
+          <div class="text-sm font-medium text-slate-900 mt-1">Single-Day Optimal Solve</div>
+          <div class="text-xs text-slate-500 mt-1">Across all tested team sizes (5–16 officers)</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900">1–3 Days</div>
+          <div class="text-sm font-medium text-slate-900 mt-1">Short-Term Horizon</div>
+          <div class="text-xs text-slate-500 mt-1">Reliable optimality across most team sizes</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900">8–10</div>
+          <div class="text-sm font-medium text-slate-900 mt-1">Balanced Team Zone</div>
+          <div class="text-xs text-slate-500 mt-1">Full 7-day optimal rosters (~81–116 min)</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900">15</div>
+          <div class="text-sm font-medium text-slate-900 mt-1">Structured Constraints</div>
+          <div class="text-xs text-slate-500 mt-1">Hard, soft, ergonomic &amp; symmetry rules (<span class="font-mono">R1–R15</span>)</div>
+        </div>
+      </div>
+
+      <!-- Two-column Problem Context & Research Gap -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Left -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+          <h3 class="font-semibold text-slate-900 text-base mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#2E7D32]"></span>
+            Ergonomics in Dynamic Standby Environments
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Law enforcement teams face unpredictable shifts alternating between prolonged vigilance and high-stress action. Without optimized rotation, cumulative physical stress and cognitive fatigue lead to burnout and impaired decision-making.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-semibold text-slate-900 mb-1">Hard Constraints</div>
+              <p class="text-slate-600">Non-negotiable operational rules (e.g., one officer cannot staff two posts simultaneously). Violations make the roster unfeasible (Babaei et al., 2015).</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-[#ECFDF5]/60 border border-[#A7F3D0]/70">
+              <div class="font-semibold text-[#1B5E20] mb-1">Soft Constraints</div>
+              <p class="text-slate-700">Desirable well-being objectives (e.g., avoiding back-to-back high-strain posts, balancing total hours) that elevate schedule quality and fairness.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Literature Gap Table -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+          <h3 class="font-semibold text-slate-900 text-base mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+            Literature Gap — Macro vs. Micro Scheduling
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Existing security rostering literature focuses on macro-level shift assignment, leaving a gap for rapid fixed-post rotations.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-3 font-medium">Dimension</th>
+                  <th class="py-2 px-3 font-medium">Traditional Macro</th>
+                  <th class="py-2 pl-3 font-semibold text-[#2E7D32]">This Thesis (Micro)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium text-slate-900">Granularity</td>
+                  <td class="py-2.5 px-3">8h / 12h shifts, days off</td>
+                  <td class="py-2.5 pl-3 font-medium">1-hour discrete time slots</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium text-slate-900">Rotation Cycle</td>
+                  <td class="py-2.5 px-3">Weekly / cyclic tours</td>
+                  <td class="py-2.5 pl-3 font-medium">1h-on / 1h-off work-rest</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium text-slate-900">Primary Goal</td>
+                  <td class="py-2.5 px-3">Min cost / headcount</td>
+                  <td class="py-2.5 pl-3 font-medium">Equity, fairness &amp; ergonomics</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium text-slate-900">Post Demands</td>
+                  <td class="py-2.5 px-3">Homogeneous shifts</td>
+                  <td class="py-2.5 pl-3 font-medium">Penalty &amp; reward posts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Dynamic Operational Features -->
+      <details class="bg-white rounded-xl border border-slate-200 shadow-xs group">
+        <summary class="px-6 py-4 cursor-pointer flex items-center justify-between font-semibold text-slate-900 text-sm select-none hover:bg-slate-50 rounded-xl transition-colors">
+          <span>Key Dynamic Operational Features</span>
+          <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">Mandatory Posts (1, 2, 3)</div>
+            <p class="text-slate-600">Require continuous staffing at every active hour unless explicitly marked closed in <span class="font-mono">C_closed</span>.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">Flexible Posts (4, 5)</div>
+            <p class="text-slate-600">May remain unstaffed (<span class="font-mono">--</span>) to absorb personnel shortages or prevent excessive consecutive hours.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">Closed Post Handling</div>
+            <p class="text-slate-600">Predetermined closures (<span class="font-mono">C_closed</span>) force <span class="font-mono">x = 0</span> for specific <span class="font-mono">(post, time, day)</span> tuples.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">Fixed Officer Locks</div>
+            <p class="text-slate-600">Manually lock specific officers to predetermined posts/hours while keeping remaining slots optimal.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-rose-50/60 border border-rose-200">
+            <div class="font-semibold text-rose-900 mb-1">High-Fatigue Post 1 Penalty</div>
+            <p class="text-rose-800/80">Penalizes back-to-back transitions entering or leaving Post 1 via auxiliary variable <span class="font-mono">E</span>.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[#ECFDF5]/60 border border-[#A7F3D0]">
+            <div class="font-semibold text-[#1B5E20] mb-1">Ergonomic Post 4 Reward</div>
+            <p class="text-slate-700">Rewards consecutive transitions involving favorable Post 4 via <span class="font-mono">R_in</span> and <span class="font-mono">R_out</span>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE MATHEMATICAL MODEL EXPLORER                            -->
+    <!-- ===================================================================== -->
+    <section id="model" class="py-16 sm:py-20 border-b border-slate-200">
+      <div class="mb-8">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2E7D32]">Integer Programming Formulation</span>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-2">Interactive Mathematical Model Explorer</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-2xl">Explore the objective function, index sets, decision variables, and all 15 constraints (<span class="font-mono">R1–R15</span>) rendered with KaTeX.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 mb-6" role="tablist">
+        <button onclick="switchModelTab('obj')" id="tab-model-obj" class="model-tab px-4 py-2.5 text-sm font-medium border-b-2 border-[#2E7D32] text-[#2E7D32] -mb-px transition-colors">
+          Objective Function
+        </button>
+        <button onclick="switchModelTab('sets')" id="tab-model-sets" class="model-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 -mb-px transition-colors">
+          Sets, Parameters &amp; Variables
+        </button>
+        <button onclick="switchModelTab('cons')" id="tab-model-cons" class="model-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 -mb-px transition-colors">
+          Constraints (R1–R15)
+        </button>
+      </div>
+
+      <!-- Tab 1: Objective Function -->
+      <div id="panel-model-obj" class="model-panel">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-xs mb-6">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Minimize Total Weighted Cost (Minus Ergonomic Rewards)</div>
+          <div class="overflow-x-auto text-slate-900 py-2">
+            $$\text{Minimize } Z = W_b \cdot M + W_b \cdot \sum_{d \in D} M_{\text{day},d} + \sum_{j \in J_P} W_{p_j} \cdot M_{p_j} + W_c \cdot \sum_{d \in D} \sum_{j \in J_F} \sum_{t \in T} \left(1 - \sum_{i \in I} x_{i,j,t,d}\right) + W_e \cdot \sum_{d \in D} \sum_{i \in I} \sum_{t=1}^{|T|-1} E_{i,t,d} - R_e \cdot \sum_{d \in D} \sum_{i \in I} \sum_{t=1}^{|T|-1} \left(R^{\text{in}}_{i,t,d} + R^{\text{out}}_{i,t,d}\right)$$
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 mb-3">Click any term card below to inspect its weight, decision variable, and default benchmark value:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+          <button onclick="selectObjTerm(0)" class="obj-term-card text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#2E7D32] transition-all shadow-xs ring-2 ring-[#2E7D32]/20 border-[#2E7D32]">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-semibold text-[#2E7D32]">W_b · M</span>
+              <span class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">Default: 20</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900">Balance Total Horizon</div>
+          </button>
+          <button onclick="selectObjTerm(1)" class="obj-term-card text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#2E7D32] transition-all shadow-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-semibold text-[#2E7D32]">W_b · Σ M_day_d</span>
+              <span class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">Default: 20</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900">Balance Daily Peak</div>
+          </button>
+          <button onclick="selectObjTerm(2)" class="obj-term-card text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#2E7D32] transition-all shadow-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-semibold text-[#2E7D32]">Σ W_pj · M_pj</span>
+              <span class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">P1: 20 · P4: 15</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900">Specific Post Load</div>
+          </button>
+          <button onclick="selectObjTerm(3)" class="obj-term-card text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#2E7D32] transition-all shadow-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-semibold text-amber-700">W_c · (1 − Σ x)</span>
+              <span class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">Default: 25</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900">Unstaffed Flexible Penalty</div>
+          </button>
+          <button onclick="selectObjTerm(4)" class="obj-term-card text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#2E7D32] transition-all shadow-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-semibold text-rose-700">W_e · Σ E</span>
+              <span class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">Default: 30</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900">Ergonomic Transition Penalty</div>
+          </button>
+          <button onclick="selectObjTerm(5)" class="obj-term-card text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#2E7D32] transition-all shadow-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-semibold text-[#2E7D32]">− R_e · Σ(R_in + R_out)</span>
+              <span class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">Default: 10</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900">Ergonomic Transition Reward</div>
+          </button>
+        </div>
+
+        <div id="objTermDetail" class="p-4 rounded-xl bg-[#ECFDF5]/60 border border-[#A7F3D0] text-sm text-slate-800">
+          <strong>Balance Total Horizon (<span class="font-mono">W_b = 20</span>):</strong> Minimizes <span class="font-mono">M</span>, the maximum total hours worked by any single officer across the entire planning horizon, promoting equitable workload distribution.
+        </div>
+      </div>
+
+      <!-- Tab 2: Sets, Parameters & Variables -->
+      <div id="panel-model-sets" class="model-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs overflow-x-auto">
+            <h3 class="font-semibold text-slate-900 text-sm mb-4">Indices &amp; Sets</h3>
+            <table class="w-full text-xs text-left border-collapse">
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">i ∈ I</td><td class="py-2 text-slate-600">Set of officers on the team, {1, ..., |I|}.</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">j ∈ J</td><td class="py-2 text-slate-600">Set of work posts, {1, ..., |J|}.</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">J_M ⊂ J</td><td class="py-2 text-slate-600">Subset of mandatory posts (e.g., Posts 1, 2, 3).</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">J_F ⊂ J</td><td class="py-2 text-slate-600">Subset of flexible posts (e.g., Posts 4, 5).</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">J_HF ⊂ J</td><td class="py-2 text-slate-600">Subset of high-fatigue posts (Post 1).</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">C_closed</td><td class="py-2 text-slate-600">Closed instances (j, t, d) where post j is unavailable.</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">J_P ⊂ J</td><td class="py-2 text-slate-600">Posts with specific workload balancing penalties.</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">J_E ⊂ J</td><td class="py-2 text-slate-600">Posts triggering ergonomic transition penalties (Post 1).</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">J_R ⊂ J</td><td class="py-2 text-slate-600">Posts triggering ergonomic transition rewards (Post 4).</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">t ∈ T</td><td class="py-2 text-slate-600">Discrete time slots per day, {1, ..., |T|}.</td></tr>
+                <tr><td class="py-2 pr-3 font-mono font-medium text-[#2E7D32] whitespace-nowrap">d ∈ D</td><td class="py-2 text-slate-600">Days in the planning horizon, {1, ..., |D|}.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="space-y-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs overflow-x-auto">
+              <h3 class="font-semibold text-slate-900 text-sm mb-4">Parameters (Constants)</h3>
+              <table class="w-full text-xs text-left border-collapse">
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">W_b = 20</td><td class="py-2 text-slate-600">Weight for total &amp; daily workload imbalance.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">W_c = 25</td><td class="py-2 text-slate-600">Penalty weight for vacant flexible posts.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">W_p_j</td><td class="py-2 text-slate-600">Specific post load weight (W_p1 = 20, W_p4 = 15).</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">W_e = 30</td><td class="py-2 text-slate-600">Ergonomic penalty for transitions in/out of J_E.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">R_e = 10</td><td class="py-2 text-slate-600">Ergonomic reward for transitions in/out of J_R.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">H_d</td><td class="py-2 text-slate-600">Minimum mandatory hours required on day d.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs overflow-x-auto">
+              <h3 class="font-semibold text-slate-900 text-sm mb-4">Decision Variables</h3>
+              <table class="w-full text-xs text-left border-collapse">
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">x_{i,j,t,d} ∈ {0,1}</td><td class="py-2 text-slate-600">1 if officer i works post j at hour t on day d.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">E_{i,t,d} ∈ {0,1}</td><td class="py-2 text-slate-600">1 if officer i has a penalized transition involving J_E.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">R_in, R_out ∈ {0,1}</td><td class="py-2 text-slate-600">1 if officer i transitions into/out of reward post J_R.</td></tr>
+                  <tr><td class="py-2 pr-3 font-mono font-medium text-slate-900 whitespace-nowrap">M, M_day_d, M_p_j</td><td class="py-2 text-slate-600">Peak workload bounds (horizon, daily, specific post).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Constraints R1-R15 -->
+      <div id="panel-model-cons" class="model-panel hidden">
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button onclick="filterConstraints('all')" class="cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-[#2E7D32] text-white transition-colors">All (15)</button>
+          <button onclick="filterConstraints('coverage')" class="cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Coverage</button>
+          <button onclick="filterConstraints('ergonomics')" class="cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Ergonomics</button>
+          <button onclick="filterConstraints('balance')" class="cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Balance</button>
+          <button onclick="filterConstraints('solver')" class="cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Solver Optimization</button>
+        </div>
+
+        <div id="constraintsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically via JS with KaTeX rendering -->
+        </div>
+      </div>
+
+      <!-- Callout: Thesis vs Script Implementation -->
+      <div class="mt-8 rounded-xl bg-amber-50/70 border border-amber-200 p-6">
+        <h3 class="font-semibold text-amber-950 text-sm mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Thesis Formulation vs. Desktop Script Implementation
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-amber-900/90 leading-relaxed">
+          <div class="flex gap-2"><span class="font-mono font-bold text-amber-700">1.</span><span><strong>Consecutive hours:</strong> Thesis R6 allows max 3 consecutive hours (+R12/R13 restrictions); the provided Python script enforces max 2 consecutive hours across all posts.</span></div>
+          <div class="flex gap-2"><span class="font-mono font-bold text-amber-700">2.</span><span><strong>Daily peak variable:</strong> Thesis indexes <span class="font-mono">M_day_d</span> per day; script uses a single global scalar <span class="font-mono">M_day</span> bounding every day.</span></div>
+          <div class="flex gap-2"><span class="font-mono font-bold text-amber-700">3.</span><span><strong>Symmetry breaking &amp; bounds:</strong> Thesis specifies <span class="font-mono">R14</span> and <span class="font-mono">R15</span>; script delegates branching directly to SCIP without adding those explicit cuts.</span></div>
+          <div class="flex gap-2"><span class="font-mono font-bold text-amber-700">4.</span><span><strong>Output management:</strong> Script imports <span class="font-mono">csv</span> and saves <span class="font-mono">output_folder</span> in <span class="font-mono">app_config.json</span>, while the GUI renders interactive Visual Schedule, Work Statistics, and Solver Details tabs.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERACTIVE BROWSER SIMULATOR & APP PREVIEW                        -->
+    <!-- ===================================================================== -->
+    <section id="demo" class="py-16 sm:py-20 border-b border-slate-200">
+      <div class="mb-6">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2E7D32]">Interactive Preview</span>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-2">Browser Scheduling Simulator</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-3xl">Explore the Tkinter desktop app's workflow directly in your browser. Preloaded with exact <strong>Thesis Table 1</strong> output.</p>
+      </div>
+
+      <!-- Disclaimer Banner -->
+      <div class="mb-6 px-4 py-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+        <svg class="w-4 h-4 text-slate-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Interactive browser simulation mirroring the Tkinter desktop app. The real desktop application runs exact Integer Programming via <strong>Python + PySCIPOpt (SCIP)</strong>; this preview uses a fast client-side JavaScript heuristic (greedy construction + local-search swaps) to generate valid rosters in real time.</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Control Panel -->
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-5">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="font-mono text-xs font-bold text-[#2E7D32] tracking-wider">SCHEDULING APP</span>
+            <span class="text-[11px] font-mono text-slate-400">Tkinter Replica</span>
+          </div>
+
+          <!-- Module 1: Base Settings -->
+          <div>
+            <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Base Settings</h4>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <label class="block">
+                <span class="text-slate-600">People (5–12)</span>
+                <input id="simPeople" type="number" min="5" max="12" value="8" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-slate-900 focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Posts (3–5)</span>
+                <input id="simPosts" type="number" min="3" max="5" value="5" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-slate-900 focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Hours/Day (6–14)</span>
+                <input id="simHours" type="number" min="6" max="14" value="12" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-slate-900 focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Days (1–2)</span>
+                <input id="simDays" type="number" min="1" max="2" value="1" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono text-slate-900 focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Module 2: Optimization Weights -->
+          <div>
+            <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Optimization Weights</h4>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <label class="block">
+                <span class="text-slate-600">Balance</span>
+                <input id="wBalance" type="number" value="20" class="mt-1 w-full px-2.5 py-1 rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Coverage</span>
+                <input id="wCoverage" type="number" value="25" class="mt-1 w-full px-2.5 py-1 rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Ergonomics</span>
+                <input id="wErgo" type="number" value="30" class="mt-1 w-full px-2.5 py-1 rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Post 1 Load</span>
+                <input id="wP1" type="number" value="20" class="mt-1 w-full px-2.5 py-1 rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Post 4 Load</span>
+                <input id="wP4" type="number" value="15" class="mt-1 w-full px-2.5 py-1 rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+              <label class="block">
+                <span class="text-slate-600">Ergo Reward</span>
+                <input id="rErgo" type="number" value="10" class="mt-1 w-full px-2.5 py-1 rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-[#2E7D32]" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Module 3: Rule Management -->
+          <div class="space-y-3">
+            <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rule Management</h4>
+
+            <!-- Closed Posts -->
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-medium text-slate-700">Closed Posts</span>
+                <span id="closedCount" class="font-mono text-[11px] text-slate-500">3 active</span>
+              </div>
+              <div id="closedChips" class="flex flex-wrap gap-1.5 mb-2"></div>
+              <div class="flex gap-1">
+                <input id="cpDay" type="number" min="1" max="2" value="1" placeholder="D" class="w-10 px-1.5 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]" title="Day" />
+                <select id="cpTime" class="flex-1 px-1.5 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]"></select>
+                <input id="cpPost" type="number" min="1" max="5" value="2" placeholder="P" class="w-10 px-1.5 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]" title="Post" />
+                <button onclick="addClosedRule()" class="px-2 py-1 rounded bg-slate-800 text-white font-medium text-[11px] hover:bg-slate-700">+</button>
+              </div>
+            </div>
+
+            <!-- Fixed Assignments -->
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-medium text-slate-700">Fixed Assignments</span>
+                <span id="fixedCount" class="font-mono text-[11px] text-slate-500">0 active</span>
+              </div>
+              <div id="fixedChips" class="flex flex-wrap gap-1.5 mb-2"></div>
+              <div class="flex gap-1">
+                <select id="fxOfficer" class="w-11 px-1 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]"></select>
+                <input id="fxDay" type="number" min="1" max="2" value="1" class="w-9 px-1 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]" title="Day" />
+                <select id="fxTime" class="flex-1 px-1 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]"></select>
+                <input id="fxPost" type="number" min="1" max="5" value="1" class="w-9 px-1 py-1 rounded border border-slate-200 bg-white font-mono text-[11px]" title="Post" />
+                <button onclick="addFixedRule()" class="px-2 py-1 rounded bg-slate-800 text-white font-medium text-[11px] hover:bg-slate-700">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2 pt-2">
+            <button onclick="runHeuristicSolver()" class="w-full py-2.5 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white font-semibold text-sm tracking-wide shadow-sm transition-colors">
+              GENERATE SCHEDULE
+            </button>
+            <button onclick="loadThesisTable1()" class="w-full py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-medium text-xs transition-colors">
+              Load Thesis Table 1
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Results Panel (3 Notebook Tabs) -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4">
+            <div class="flex gap-1">
+              <button onclick="switchSimTab('schedule')" id="tab-sim-schedule" class="sim-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-[#2E7D32] text-[#2E7D32] -mb-px transition-colors">
+                Visual Schedule
+              </button>
+              <button onclick="switchSimTab('stats')" id="tab-sim-stats" class="sim-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 -mb-px transition-colors">
+                Work Statistics
+              </button>
+              <button onclick="switchSimTab('audit')" id="tab-sim-audit" class="sim-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 -mb-px transition-colors">
+                Objective &amp; Audit
+              </button>
+            </div>
+            <span id="simStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-[#2E7D32] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full">
+              Thesis Table 1 Loaded
+            </span>
+          </div>
+
+          <!-- Tab 1: Visual Schedule -->
+          <div id="panel-sim-schedule" class="sim-panel p-5">
+            <div class="flex flex-wrap items-center gap-1.5 mb-4">
+              <span class="text-[11px] text-slate-500 mr-1">Filter officer:</span>
+              <div id="officerLegend" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div id="scheduleTableWrap" class="overflow-x-auto"></div>
+          </div>
+
+          <!-- Tab 2: Work Statistics -->
+          <div id="panel-sim-stats" class="sim-panel hidden p-5">
+            <div id="statsSummary" class="mb-4 p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs flex flex-wrap gap-4 items-center justify-between"></div>
+            <div id="statsTableWrap" class="overflow-x-auto"></div>
+          </div>
+
+          <!-- Tab 3: Objective & Constraint Audit -->
+          <div id="panel-sim-audit" class="sim-panel hidden p-5">
+            <div id="auditWrap" class="space-y-4"></div>
+            <div class="mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
+              Optimal/Dual Bound proof requires the <strong>PySCIPOpt</strong> desktop solver. Browser preview reports exact heuristic score &amp; constraint verification.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. COMPUTATIONAL BENCHMARK DASHBOARD                                  -->
+    <!-- ===================================================================== -->
+    <section id="benchmarks" class="py-16 sm:py-20 border-b border-slate-200">
+      <div class="mb-6">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2E7D32]">Computational Results · Section 5</span>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-2">Benchmark Scalability Dashboard</h2>
+      </div>
+
+      <!-- Testbed Strip -->
+      <div class="mb-6 px-4 py-3 rounded-xl bg-white border border-slate-200 text-[11px] sm:text-xs font-mono text-slate-600 leading-relaxed shadow-xs">
+        Google Cloud Run · 2 vCPUs · 4 GB RAM · Intel Xeon @ 2.20GHz / AMD EPYC 7B13 · 2-Hour (7,200 s) Time Limit · 12 Slots · 5 Posts (P1–P3 Mand, P4–P5 Flex, P1 High-Fatigue, C_closed = ∅) · Weights: W_b=20, W_c=25, W_e=30, W_p1=20, W_p4=15, R_e=10
+      </div>
+
+      <!-- View Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div class="inline-flex p-1 rounded-lg bg-slate-100 border border-slate-200">
+          <button onclick="switchBenchView('heatmap')" id="btn-bench-heatmap" class="px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all">
+            Heatmap Matrix (Table 2)
+          </button>
+          <button onclick="switchBenchView('charts')" id="btn-bench-charts" class="px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Scaling Charts (Chart.js)
+          </button>
+        </div>
+
+        <div id="hmReadout" class="text-xs font-mono text-slate-600 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+          Hover or tap any cell to inspect exact time / gap
+        </div>
+      </div>
+
+      <!-- Heatmap View -->
+      <div id="view-bench-heatmap" class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs mb-8">
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] font-mono border-separate border-spacing-1 text-center min-w-[780px]">
+            <thead>
+              <tr class="text-slate-500">
+                <th class="p-1.5 text-left">Officers \ Days</th>
+                <th class="p-1.5">D1</th><th class="p-1.5">D2</th><th class="p-1.5">D3</th><th class="p-1.5">D4</th><th class="p-1.5">D5</th>
+                <th class="p-1.5">D6</th><th class="p-1.5">D7</th><th class="p-1.5">D8</th><th class="p-1.5">D9</th><th class="p-1.5">D10</th>
+              </tr>
+            </thead>
+            <tbody id="heatmapBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#DCFCE7] border border-emerald-200"></span> Optimal &lt;60s</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#86EFAC] border border-emerald-300"></span> 60–600s</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#22C55E]"></span> 600–3600s</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#15803D]"></span> 3600–7200s</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#FEF3C7] border border-amber-200"></span> Gap &lt;25%</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#FECACA] border border-rose-200"></span> Gap ≥25%</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0F172A]"></span> 1.00E+20 (Unbounded)</span>
+        </div>
+
+        <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
+          *Row 4 is printed with label "9" in Table 2 of the thesis PDF (a duplicate label); per Section 5.1 text, it corresponds to 8 officers (81.7–116.7 min for 7-day rosters across 8–10 officers).
+        </p>
+      </div>
+
+      <!-- Charts View -->
+      <div id="view-bench-charts" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-sm text-slate-900">Short-Term Solve Times (Optimal s)</h3>
+            <select id="chartDaySelect" onchange="updateBarChart()" class="text-xs font-mono px-2 py-1 rounded border border-slate-200 bg-slate-50">
+              <option value="0">Day 1</option>
+              <option value="1">Day 2</option>
+              <option value="2">Day 3</option>
+              <option value="3">Day 4</option>
+            </select>
+          </div>
+          <div class="relative h-64">
+            <canvas id="solveTimeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-sm text-slate-900">7-Day Weekly Roster Sweet Spot</h3>
+            <span class="text-[11px] font-mono text-slate-500">Green = Optimal · Red = Gap%</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="sweetSpotChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Bottleneck Insight Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="font-mono text-xs font-semibold text-amber-700 mb-1">OVER-CONSTRAINED</div>
+          <h4 class="font-semibold text-slate-900 text-sm mb-2">5 Officers Boundary</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Fails to prove optimality as early as Day 3 due to an extremely tight feasible region competing between mandatory continuous coverage and strict ergonomic rest rules.
+          </p>
+        </div>
+        <div class="bg-[#ECFDF5]/60 rounded-xl border border-[#A7F3D0] p-5 shadow-xs">
+          <div class="font-mono text-xs font-semibold text-[#2E7D32] mb-1">BALANCED SWEET SPOT</div>
+          <h4 class="font-semibold text-slate-900 text-sm mb-2">8–10 Officers Zone</h4>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Solves full 7-day weekly rosters to proven optimality in ~81.7 to 116.7 minutes (<span class="font-mono">4,904.54 s</span> to <span class="font-mono">6,999.61 s</span>), balancing constraints against permutations.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <div class="font-mono text-xs font-semibold text-rose-700 mb-1">SYMMETRY EXPLOSION</div>
+          <h4 class="font-semibold text-slate-900 text-sm mb-2">15–16 Officers Boundary</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Under-constrained exponential permutations create massive Branch-and-Bound trees requiring far beyond 2 hours to prove optimality despite finding feasible schedules.
+          </p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">
+        <strong>Practical note:</strong> Closing flexible posts during real-world deployments shrinks the mathematical search space and significantly accelerates solver execution.
+      </p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. DESKTOP APPLICATION SOURCE CODE EXPLORER                           -->
+    <!-- ===================================================================== -->
+    <section id="code" class="py-16 sm:py-20 border-b border-slate-200">
+      <div class="mb-6">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2E7D32]">Standalone Desktop App</span>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-2">Source Code Explorer</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-2xl">Inspect, filter, copy, or download the exact verbatim Python / PySCIPOpt / Tkinter desktop application.</p>
+      </div>
+
+      <!-- Architecture Highlight Badges -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#2E7D32]"></span> Background Threading
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> JSON State Persistence
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> PyInstaller Frozen Support
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Live Timer Callback
+        </span>
+      </div>
+
+      <!-- Section Filter Tabs -->
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        <button onclick="showCodeSection('full')" class="code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white transition-colors">Full Script</button>
+        <button onclick="showCodeSection('utils')" class="code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Utils &amp; Config</button>
+        <button onclick="showCodeSection('solver')" class="code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">PySCIPOpt Solver</button>
+        <button onclick="showCodeSection('gui')" class="code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Tkinter GUI</button>
+        <button onclick="showCodeSection('results')" class="code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Results Notebook</button>
+      </div>
+
+      <!-- Dark IDE Window -->
+      <div class="rounded-xl overflow-hidden bg-[#0F172A] border border-slate-800 shadow-lg">
+        <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">staff_scheduler.py</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copySourceCode()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono transition-colors">
+              Copy Code
+            </button>
+            <button onclick="downloadSourceCode()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-xs font-mono transition-colors">
+              Download .py
+            </button>
+          </div>
+        </div>
+        <pre class="code-scroll p-4 sm:p-5 overflow-x-auto max-h-[540px] text-[12px] leading-relaxed font-mono text-slate-200"><code id="codeDisplay"></code></pre>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. SELECTED REFERENCES & FOOTER                                       -->
+    <!-- ===================================================================== -->
+    <section class="py-12">
+      <details class="bg-white rounded-xl border border-slate-200 shadow-xs group">
+        <summary class="px-6 py-4 cursor-pointer flex items-center justify-between font-semibold text-slate-900 text-sm select-none hover:bg-slate-50 rounded-xl transition-colors">
+          <span>References Cited in Thesis</span>
+          <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-slate-600 leading-relaxed">
+          <p><strong>Babaei, H., Karimpour, J., Hadidi, A. (2015).</strong> A survey of approaches for university course timetabling problem. <em>Computers &amp; Industrial Engineering</em> 86, 43–59.</p>
+          <p><strong>Van den Bergh, J., Beliën, J., De Bruecker, P., Demeulemeester, E., De Boeck, L. (2013).</strong> Personnel scheduling: A literature review. <em>EJOR</em> 226(3), 367–385.</p>
+          <p><strong>Ernst, A.T., Jiang, H., Krishnamoorthy, M., Sier, D. (2004).</strong> Staff scheduling and rostering: A review of applications and methodologies. <em>EJOR</em> 153(1), 3–27.</p>
+          <p><strong>Taylor, P.E., Huxley, S.J. (1989).</strong> Patrol officer scheduling using an optimization-based decision support system. <em>Interfaces</em> 19(1), 4–24.</p>
+          <p><strong>Alfares, H.K. (2001, 2006).</strong> Staffing and workforce scheduling for a security gate &amp; 3-day compressed workweek in policing. <em>JORS</em> &amp; <em>EJOR</em>.</p>
+          <p><strong>Lau, H.C., Huang, H., Kumar, A. (2010).</strong> A genetic algorithm to improve the deployment of security patrols. <em>IEEE Trans. Evol. Comput.</em> 14(4), 547–559.</p>
+          <p><strong>Lau, H.C., Lim, G.H., Wang, H. (2016).</strong> Scheduling security teams in a mass rapid transit network. <em>Transportation Research Part E</em> 90, 107–120.</p>
+          <p><strong>IEA &amp; ILO (2021); Koirala &amp; Nepal (2022); Permana &amp; Hartanto (2024); Santos et al. (2026).</strong> Ergonomics guidelines, shift work health, and occupational stress factors.</p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-slate-500">
+      <div>
+        <div class="font-semibold text-slate-900 text-sm">Luccas Magnabosco Salkovski</div>
+        <div class="mt-1">Department of Production Engineering · Federal University of Paraná (UFPR) · Curitiba, Brazil</div>
+        <div class="mt-0.5">Co-author / Advisor: <span class="text-slate-700 font-medium">Alexandre Checoli Choueiri</span></div>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1.5">
+        <div class="flex items-center gap-3 font-mono">
+          <button onclick="copyText('Luccasmagnabosco@gmail.com', 'Email copied')" class="hover:text-[#2E7D32] transition-colors">Luccasmagnabosco@gmail.com</button>
+          <span>·</span>
+          <button onclick="copyText('alexandrechecoli@ufpr.br', 'Email copied')" class="hover:text-[#2E7D32] transition-colors">alexandrechecoli@ufpr.br</button>
+        </div>
+        <div class="text-slate-400">Built as a modular project portfolio</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeContactModal()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold text-slate-900 text-lg">Get in Touch</h3>
+        <button onclick="closeContactModal()" class="text-slate-400 hover:text-slate-700 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600 mb-5">Interested in operations research, optimization models, or applied software collaboration? Reach out directly:</p>
+      <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200 mb-4">
+        <span class="font-mono text-xs sm:text-sm text-slate-900 truncate">Luccasmagnabosco@gmail.com</span>
+        <button onclick="copyText('Luccasmagnabosco@gmail.com', 'Email copied to clipboard!')" class="px-3 py-1.5 rounded-md bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-xs font-medium shrink-0 ml-2 transition-colors">Copy</button>
+      </div>
+      <a href="mailto:Luccasmagnabosco@gmail.com" class="block w-full text-center py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-sm font-medium text-slate-700 transition-colors">Open Email Client</a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. UI HELPERS (Modal, Mobile Menu, Toast, Clipboard)
+    // =========================================================================
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    function openContactModal() {
+      document.getElementById('contactModal').classList.remove('hidden');
+    }
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.add('hidden');
+    }
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+    function copyText(text, msg = 'Copied!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Press Ctrl+C to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // KaTeX Safe Render Helper
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) { /* graceful fallback */ }
+      }
+    }
+
+    // =========================================================================
+    // 2. MATHEMATICAL MODEL EXPLORER
+    // =========================================================================
+    const OBJ_DETAILS = [
+      '<strong>Balance Total Horizon (<code>W_b = 20</code>):</strong> Minimizes <code>M</code>, the maximum total hours worked by any single officer across the entire planning horizon, promoting equitable workload distribution.',
+      '<strong>Balance Daily Peak (<code>W_b = 20</code>):</strong> Minimizes <code>M_day_d</code>, bounding the maximum hours any officer works on a single day to prevent acute daily overwork.',
+      '<strong>Specific Post Load (<code>W_p1 = 20, W_p4 = 15</code>):</strong> Minimizes peak assignments <code>M_p_j</code> at high-strain or focal posts (Post 1 & Post 4) so no officer carries an unfair share.',
+      '<strong>Unstaffed Flexible Penalty (<code>W_c = 25</code>):</strong> Penalizes every hour a flexible post (Posts 4, 5) is left vacant (<code>--</code>), encouraging coverage when it does not violate rest rules.',
+      '<strong>Ergonomic Transition Penalty (<code>W_e = 30</code>):</strong> Penalizes consecutive back-to-back assignments entering or leaving high-fatigue Post 1 (<code>E_{i,t,d}</code>).',
+      '<strong>Ergonomic Transition Reward (<code>R_e = 10</code>):</strong> Rewards consecutive back-to-back transitions involving ergonomically favorable Post 4 (<code>R_in + R_out</code>).'
+    ];
+
+    function selectObjTerm(idx) {
+      document.getElementById('objTermDetail').innerHTML = OBJ_DETAILS[idx];
+      document.querySelectorAll('.obj-term-card').forEach((card, i) => {
+        if (i === idx) {
+          card.classList.add('ring-2', 'ring-[#2E7D32]/20', 'border-[#2E7D32]');
+        } else {
+          card.classList.remove('ring-2', 'ring-[#2E7D32]/20', 'border-[#2E7D32]');
+        }
+      });
+    }
+
+    function switchModelTab(tab) {
+      document.querySelectorAll('.model-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-model-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.model-tab').forEach(b => {
+        b.classList.remove('border-[#2E7D32]', 'text-[#2E7D32]');
+        b.classList.add('border-transparent', 'text-slate-500');
+      });
+      const active = document.getElementById('tab-model-' + tab);
+      active.classList.add('border-[#2E7D32]', 'text-[#2E7D32]');
+      active.classList.remove('border-transparent', 'text-slate-500');
+      renderMath(document.getElementById('panel-model-' + tab));
+    }
+
+    const CONSTRAINTS = [
+      { id: 'R1', cat: 'coverage', title: 'Post Assignment Capacity', eq: '$$\\sum_{i \\in I} x_{i,j,t,d} \\le 1 \\quad \\forall j \\in J_F, t \\in T, d \\in D$$', desc: 'At most one officer can cover a given post at any time slot and day.' },
+      { id: 'R2', cat: 'coverage', title: 'Person Availability', eq: '$$\\sum_{j \\in J} x_{i,j,t,d} \\le 1 \\quad \\forall i \\in I, t \\in T, d \\in D$$', desc: 'An officer can be assigned to at most one post at any given time slot.' },
+      { id: 'R3', cat: 'coverage', title: 'Mandatory Staffing', eq: '$$\\sum_{i \\in I} x_{i,j,t,d} = 1 \\quad \\forall j \\in J_M, (j,t,d) \\notin C_{\\text{closed}}$$', desc: 'All mandatory posts (1, 2, 3) must be staffed at every active hour unless closed.' },
+      { id: 'R4', cat: 'coverage', title: 'Closed Post Enforcement', eq: '$$x_{i,j,t,d} = 0 \\quad \\forall i \\in I, (j,t,d) \\in C_{\\text{closed}}$$', desc: 'Forces predetermined closed post slots to remain unstaffed.' },
+      { id: 'R5', cat: 'ergonomics', title: 'Ergonomic Rotation', eq: '$$x_{i,j,t,d} + x_{i,j,t+1,d} \\le 1 \\quad \\forall i, j, t < |T|, d$$', desc: 'Prevents an officer from working the exact same post in two consecutive hours.' },
+      { id: 'R6', cat: 'ergonomics', title: 'Maximum Consecutive Work', note: 'Script uses ≤2 per 3h window', eq: '$$\\sum_{k=0}^{3} \\sum_{j \\in J} x_{i,j,t+k,d} \\le 3 \\quad \\forall i, t \\le |T|-3, d$$', desc: 'Thesis limits officers to max 3 consecutive hours in any 4-hour window.' },
+      { id: 'R7', cat: 'balance', title: 'Daily Workload Balancing', eq: '$$\\sum_{j \\in J} \\sum_{t \\in T} x_{i,j,t,d} \\le M_{\\text{day},d} \\quad \\forall i \\in I, d \\in D$$', desc: 'Bounds each officer’s daily hours by the daily peak variable.' },
+      { id: 'R8', cat: 'balance', title: 'Total Horizon Balancing', eq: '$$\\sum_{d \\in D} \\sum_{j \\in J} \\sum_{t \\in T} x_{i,j,t,d} \\le M \\quad \\forall i \\in I$$', desc: 'Bounds each officer’s cumulative hours across the entire planning horizon.' },
+      { id: 'R9', cat: 'balance', title: 'Specific Post Balancing', eq: '$$\\sum_{d \\in D} \\sum_{t \\in T} x_{i,j,t,d} \\le M_{p_j} \\quad \\forall i \\in I, j \\in J_P$$', desc: 'Prevents overloading any individual officer on focal posts (Post 1 & Post 4).' },
+      { id: 'R10', cat: 'ergonomics', title: 'Ergonomic Violation (Penalty)', eq: '$$E_{i,t,d} \\ge \\sum_{j \\neq p} x_{i,j,t,d} + x_{i,p,t+1,d} - 1$$', desc: 'Activates penalty variable E when transitioning into or out of Post 1 consecutively.' },
+      { id: 'R11', cat: 'ergonomics', title: 'Ergonomic Reward', eq: '$$R^{\\text{in}}_{i,t,d} \\le \\sum_{j \\notin J_R} x_{i,j,t,d}, \\; R^{\\text{in}}_{i,t,d} \\le \\sum_{p \\in J_R} x_{i,p,t+1,d}$$', desc: 'Rewards consecutive transitions entering (R_in) or leaving (R_out) favorable Post 4.' },
+      { id: 'R12', cat: 'ergonomics', title: 'Flexible Posts Strict Rest', eq: '$$\\sum_j x_{i,j,t-2,d} + \\sum_j x_{i,j,t-1,d} + x_{i,p,t,d} \\le 2$$', desc: 'Flexible posts must stay vacant if covering them triggers a 3rd consecutive work hour.' },
+      { id: 'R13', cat: 'ergonomics', title: 'High-Fatigue Posts', eq: '$$x_{i,p,t,d} + \\sum_j x_{i,j,t+1,d} + \\sum_j x_{i,j,t+2,d} \\le 2$$', desc: 'Any 3-hour window containing a high-fatigue post (Post 1) cannot be worked continuously.' },
+      { id: 'R14', cat: 'solver', title: 'Lexicographical Workload Order', eq: '$$\\sum_{d,j,t} x_{i,j,t,d} \\ge \\sum_{d,j,t} x_{i+1,j,t,d} \\quad \\forall i < |I|$$', desc: 'Symmetry-breaking constraint ordering officers by descending total workload.' },
+      { id: 'R15', cat: 'solver', title: 'Domains & Ceiling Lower Bounds', eq: '$$M_{\\text{day},d} \\ge \\lceil H_d / |I| \\rceil, \\; M \\ge \\lceil \\sum H_d / |I| \\rceil$$', desc: 'Valid lower bounds tightening the linear relaxation, plus binary/integer domains.' }
+    ];
+
+    function filterConstraints(cat) {
+      document.querySelectorAll('.cons-filter').forEach(btn => {
+        const active = btn.textContent.toLowerCase().startsWith(cat === 'all' ? 'all' : cat);
+        btn.className = active
+          ? 'cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-[#2E7D32] text-white transition-colors'
+          : 'cons-filter px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors';
+      });
+      const list = cat === 'all' ? CONSTRAINTS : CONSTRAINTS.filter(c => c.cat === cat);
+      const grid = document.getElementById('constraintsGrid');
+      const catColor = {
+        coverage: 'bg-blue-50 text-blue-700',
+        ergonomics: 'bg-[#ECFDF5] text-[#1B5E20]',
+        balance: 'bg-purple-50 text-purple-700',
+        solver: 'bg-slate-100 text-slate-700'
+      };
+      grid.innerHTML = list.map(c => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-slate-900">${c.id}</span>
+                <span class="text-xs font-semibold text-slate-800">${c.title}</span>
+              </div>
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full ${catColor[c.cat]}">${c.cat}</span>
+            </div>
+            ${c.note ? `<div class="mb-2 inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">${c.note}</div>` : ''}
+            <div class="overflow-x-auto text-xs my-1">${c.eq}</div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2 pt-2 border-t border-slate-100">${c.desc}</p>
+        </div>
+      `).join('');
+      renderMath(grid);
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE BROWSER SIMULATOR (Exact Pastel Palette + Table 1)
+    // =========================================================================
+    const PALETTE = [
+      "#FFB3BA", "#FFDFBA", "#FFFFBA", "#BAFFC9", "#BAE1FF",
+      "#E6B3FF", "#FFB3E6", "#D4F0F0", "#FFC6FF", "#F0E68C",
+      "#98FB98", "#87CEFA", "#DDA0DD", "#F08080", "#20B2AA"
+    ];
+
+    const TABLE1_ROWS = [
+      ["Day 1", "07:00", "A", "CLOSED", "C", "D", "F"],
+      ["Day 1", "08:00", "B", "G", "H", "F", "D"],
+      ["Day 1", "09:00", "C", "G", "E", "H", "--"],
+      ["Day 1", "10:00", "A", "F", "B", "E", "D"],
+      ["Day 1", "11:00", "C", "CLOSED", "H", "B", "G"],
+      ["Day 1", "12:00", "D", "A", "F", "G", "E"],
+      ["Day 1", "13:00", "B", "F", "E", "H", "C"],
+      ["Day 1", "14:00", "D", "CLOSED", "H", "A", "G"],
+      ["Day 1", "15:00", "F", "A", "C", "B", "E"],
+      ["Day 1", "16:00", "G", "H", "E", "D", "B"],
+      ["Day 1", "17:00", "F", "H", "D", "C", "A"],
+      ["Day 1", "18:00", "G", "E", "C", "A", "B"]
+    ];
+
+    let closedRules = [
+      [2, 1, 1], // Post 2, 07:00, Day 1
+      [2, 5, 1], // Post 2, 11:00, Day 1
+      [2, 8, 1]  // Post 2, 14:00, Day 1
+    ];
+    let fixedRules = [];
+    let selectedOfficer = null;
+    let currentSchedule = [];
+    let currentMeta = { people: 8, posts: 5, hours: 12, days: 1, timeMs: 0, label: 'Thesis Table 1' };
+
+    function hourStr(slot) {
+      return String(slot + 6).padStart(2, '0') + ':00';
+    }
+
+    function initRuleSelects() {
+      const cpTime = document.getElementById('cpTime');
+      const fxTime = document.getElementById('fxTime');
+      cpTime.innerHTML = '';
+      fxTime.innerHTML = '';
+      for (let t = 1; t <= 14; t++) {
+        cpTime.innerHTML += `<option value="${t}">${hourStr(t)}</option>`;
+        fxTime.innerHTML += `<option value="${t}">${hourStr(t)}</option>`;
+      }
+      const fxOff = document.getElementById('fxOfficer');
+      fxOff.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        fxOff.innerHTML += `<option value="${i}">${String.fromCharCode(65 + i)}</option>`;
+      }
+    }
+
+    function renderRuleChips() {
+      document.getElementById('closedCount').textContent = `${closedRules.length} active`;
+      document.getElementById('closedChips').innerHTML = closedRules.map((r, i) =>
+        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-mono text-[10px]">D${r[2]} ${hourStr(r[1])} P${r[0]} <button onclick="closedRules.splice(${i},1);renderRuleChips()" class="hover:text-rose-600 font-bold">×</button></span>`
+      ).join('');
+      document.getElementById('fixedCount').textContent = `${fixedRules.length} active`;
+      document.getElementById('fixedChips').innerHTML = fixedRules.map((r, i) =>
+        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#ECFDF5] text-[#1B5E20] border border-[#A7F3D0] font-mono text-[10px]">${String.fromCharCode(65 + r[0])}→D${r[3]} ${hourStr(r[2])} P${r[1]} <button onclick="fixedRules.splice(${i},1);renderRuleChips()" class="hover:text-rose-600 font-bold">×</button></span>`
+      ).join('');
+    }
+
+    function addClosedRule() {
+      const p = parseInt(document.getElementById('cpPost').value);
+      const t = parseInt(document.getElementById('cpTime').value);
+      const d = parseInt(document.getElementById('cpDay').value);
+      if (!closedRules.some(r => r[0] === p && r[1] === t && r[2] === d)) {
+        closedRules.push([p, t, d]);
+        renderRuleChips();
+      }
+    }
+
+    function addFixedRule() {
+      const o = parseInt(document.getElementById('fxOfficer').value);
+      const p = parseInt(document.getElementById('fxPost').value);
+      const t = parseInt(document.getElementById('fxTime').value);
+      const d = parseInt(document.getElementById('fxDay').value);
+      fixedRules.push([o, p, t, d]);
+      renderRuleChips();
+    }
+
+    function switchSimTab(tab) {
+      document.querySelectorAll('.sim-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-sim-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.sim-tab').forEach(b => {
+        b.classList.remove('border-[#2E7D32]', 'text-[#2E7D32]');
+        b.classList.add('border-transparent', 'text-slate-500');
+      });
+      const active = document.getElementById('tab-sim-' + tab);
+      active.classList.add('border-[#2E7D32]', 'text-[#2E7D32]');
+      active.classList.remove('border-transparent', 'text-slate-500');
+    }
+
+    function officerColor(label) {
+      if (label === 'CLOSED') return '#A9A9A9';
+      if (label === '--') return '#FFFFFF';
+      const idx = label.charCodeAt(0) - 65;
+      return PALETTE[idx % PALETTE.length];
+    }
+
+    function toggleOfficerHighlight(name) {
+      selectedOfficer = (selectedOfficer === name) ? null : name;
+      renderScheduleResults();
+    }
+
+    function loadThesisTable1() {
+      document.getElementById('simPeople').value = 8;
+      document.getElementById('simPosts').value = 5;
+      document.getElementById('simHours').value = 12;
+      document.getElementById('simDays').value = 1;
+      closedRules = [[2, 1, 1], [2, 5, 1], [2, 8, 1]];
+      fixedRules = [];
+      selectedOfficer = null;
+      renderRuleChips();
+      currentSchedule = TABLE1_ROWS.map(r => [...r]);
+      currentMeta = { people: 8, posts: 5, hours: 12, days: 1, timeMs: 0.4, label: 'Thesis Table 1' };
+      document.getElementById('simStatusBadge').textContent = 'Thesis Table 1 Loaded';
+      renderScheduleResults();
+    }
+
+    function runHeuristicSolver() {
+      const t0 = performance.now();
+      const numPeople = Math.max(5, Math.min(12, parseInt(document.getElementById('simPeople').value) || 8));
+      const numPosts = Math.max(3, Math.min(5, parseInt(document.getElementById('simPosts').value) || 5));
+      const numHours = Math.max(6, Math.min(14, parseInt(document.getElementById('simHours').value) || 12));
+      const numDays = Math.max(1, Math.min(2, parseInt(document.getElementById('simDays').value) || 1));
+
+      const isClosed = (p, t, d) => closedRules.some(r => r[0] === p && r[1] === t && r[2] === d);
+      const getFixed = (p, t, d) => {
+        const f = fixedRules.find(r => r[1] === p && r[2] === t && r[3] === d);
+        return f ? f[0] : null;
+      };
+
+      const totalHours = Array(numPeople).fill(0);
+      const p1Hours = Array(numPeople).fill(0);
+      const p4Hours = Array(numPeople).fill(0);
+      const rows = [];
+
+      for (let d = 1; d <= numDays; d++) {
+        // Track assignments[t][p] = officerIdx or -1
+        const assign = Array.from({ length: numHours + 1 }, () => Array(numPosts + 1).fill(-1));
+        const worksAt = (i, t) => t >= 1 && t <= numHours && assign[t].some(v => v === i);
+
+        for (let t = 1; t <= numHours; t++) {
+          const usedNow = new Set();
+          // First apply fixed rules
+          for (let p = 1; p <= numPosts; p++) {
+            if (isClosed(p, t, d)) continue;
+            const fx = getFixed(p, t, d);
+            if (fx !== null && fx < numPeople && !usedNow.has(fx)) {
+              assign[t][p] = fx;
+              usedNow.add(fx);
+              totalHours[fx]++;
+              if (p === 1) p1Hours[fx]++;
+              if (p === 4) p4Hours[fx]++;
+            }
+          }
+
+          // Greedy assign remaining posts (mandatory 1..3 first, then flexible 4..5)
+          for (let p = 1; p <= numPosts; p++) {
+            if (isClosed(p, t, d) || assign[t][p] !== -1) continue;
+            const mandatory = p <= 3;
+
+            let best = -1;
+            let bestScore = Infinity;
+
+            for (let i = 0; i < numPeople; i++) {
+              if (usedNow.has(i)) continue;
+              // R5: No same post consecutive
+              if (t > 1 && assign[t - 1][p] === i) continue;
+              // Script R6: max 2 consecutive hours
+              if (t > 2 && worksAt(i, t - 1) && worksAt(i, t - 2)) continue;
+
+              let score = totalHours[i] * 10 + Math.random() * 0.5;
+              if (p === 1) score += p1Hours[i] * 6 + (worksAt(i, t - 1) ? 18 : 0);
+              if (p === 4) score += p4Hours[i] * 4 - (worksAt(i, t - 1) ? 8 : 0);
+              if (score < bestScore) {
+                bestScore = score;
+                best = i;
+              }
+            }
+
+            if (best !== -1 && (mandatory || bestScore < 999)) {
+              assign[t][p] = best;
+              usedNow.add(best);
+              totalHours[best]++;
+              if (p === 1) p1Hours[best]++;
+              if (p === 4) p4Hours[best]++;
+            }
+          }
+
+          const line = [`Day ${d}`, hourStr(t)];
+          for (let p = 1; p <= numPosts; p++) {
+            if (isClosed(p, t, d)) line.push('CLOSED');
+            else if (assign[t][p] === -1) line.push('--');
+            else line.push(String.fromCharCode(65 + assign[t][p]));
+          }
+          rows.push(line);
+        }
+      }
+
+      const elapsed = (performance.now() - t0).toFixed(1);
+      selectedOfficer = null;
+      currentSchedule = rows;
+      currentMeta = { people: numPeople, posts: numPosts, hours: numHours, days: numDays, timeMs: elapsed, label: `Heuristic Solved (${elapsed} ms)` };
+      document.getElementById('simStatusBadge').textContent = currentMeta.label;
+      renderScheduleResults();
+    }
+
+    function renderScheduleResults() {
+      const { people, posts } = currentMeta;
+      // 1. Officer Legend
+      const legend = document.getElementById('officerLegend');
+      let legHtml = '';
+      for (let i = 0; i < people; i++) {
+        const ch = String.fromCharCode(65 + i);
+        const active = selectedOfficer === ch;
+        legHtml += `<button onclick="toggleOfficerHighlight('${ch}')" style="background:${officerColor(ch)}" class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold text-slate-900 border ${active ? 'border-slate-900 ring-2 ring-slate-900/20' : 'border-slate-300/80'} transition-all">${ch}</button>`;
+      }
+      if (selectedOfficer) {
+        legHtml += `<button onclick="toggleOfficerHighlight(null)" class="px-2 py-0.5 rounded text-[11px] font-mono text-slate-600 bg-slate-100 hover:bg-slate-200">Clear</button>`;
+      }
+      legend.innerHTML = legHtml;
+
+      // 2. Schedule Table
+      let tbl = `<table class="w-full text-xs text-center border-separate border-spacing-1"><thead><tr class="text-slate-500 font-mono text-[11px]"><th class="p-1.5">Day</th><th class="p-1.5">Time</th>`;
+      for (let p = 1; p <= posts; p++) tbl += `<th class="p-1.5">Post ${p}</th>`;
+      tbl += `</tr></thead><tbody>`;
+
+      let prevDay = null;
+      currentSchedule.forEach((row) => {
+        const spacer = prevDay && row[0] !== prevDay ? 'pt-3' : '';
+        tbl += `<tr>`;
+        row.forEach((val, ci) => {
+          if (ci < 2) {
+            tbl += `<td class="${spacer} px-2 py-1.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] whitespace-nowrap">${val}</td>`;
+          } else {
+            const bg = officerColor(val);
+            const dim = selectedOfficer && val !== selectedOfficer ? 'officer-dimmed' : '';
+            const hi = selectedOfficer && val === selectedOfficer ? 'officer-highlighted' : '';
+            const clickAttr = (val !== 'CLOSED' && val !== '--') ? `onclick="toggleOfficerHighlight('${val}')"` : '';
+            tbl += `<td ${clickAttr} style="background:${bg}" class="officer-cell ${spacer} ${dim} ${hi} px-3 py-1.5 rounded border border-slate-300/80 font-mono font-semibold text-slate-900 ${val !== 'CLOSED' && val !== '--' ? 'cursor-pointer' : ''}">${val}</td>`;
+          }
+        });
+        tbl += `</tr>`;
+        prevDay = row[0];
+      });
+      tbl += `</tbody></table>`;
+      document.getElementById('scheduleTableWrap').innerHTML = tbl;
+
+      // 3. Statistics
+      const stats = Array.from({ length: people }, (_, i) => ({
+        name: String.fromCharCode(65 + i),
+        total: 0,
+        posts: Array(posts).fill(0)
+      }));
+      let vacantFlex = 0, mandMissing = 0, samePostViol = 0, consec3Viol = 0, ergoE = 0, ergoR = 0;
+
+      currentSchedule.forEach((row, rIdx) => {
+        const day = row[0];
+        for (let p = 0; p < posts; p++) {
+          const val = row[p + 2];
+          if (val === '--') {
+            if (p < 3) mandMissing++;
+            else vacantFlex++;
+          } else if (val !== 'CLOSED') {
+            const idx = val.charCodeAt(0) - 65;
+            if (stats[idx]) {
+              stats[idx].total++;
+              stats[idx].posts[p]++;
+            }
+          }
+          // Same post rotation check
+          if (rIdx > 0 && currentSchedule[rIdx - 1][0] === day) {
+            const prevVal = currentSchedule[rIdx - 1][p + 2];
+            if (val !== 'CLOSED' && val !== '--' && val === prevVal) samePostViol++;
+          }
+        }
+        // Consecutive transitions & 3h check
+        if (rIdx > 0 && currentSchedule[rIdx - 1][0] === day) {
+          const prevRow = currentSchedule[rIdx - 1];
+          for (let i = 0; i < people; i++) {
+            const ch = String.fromCharCode(65 + i);
+            const pPrev = prevRow.slice(2).indexOf(ch) + 1;
+            const pCurr = row.slice(2).indexOf(ch) + 1;
+            if (pPrev > 0 && pCurr > 0) {
+              if ((pPrev === 1 && pCurr !== 1) || (pPrev !== 1 && pCurr === 1)) ergoE++;
+              if ((pPrev === 4 && pCurr !== 4) || (pPrev !== 4 && pCurr === 4)) ergoR++;
+              if (rIdx > 1 && currentSchedule[rIdx - 2][0] === day && currentSchedule[rIdx - 2].slice(2).includes(ch)) consec3Viol++;
+            }
+          }
+        }
+      });
+
+      const totals = stats.map(s => s.total);
+      const maxH = Math.max(...totals), minH = Math.min(...totals);
+      document.getElementById('statsSummary').innerHTML = `
+        <div><span class="text-slate-500">Min Hours:</span> <strong class="font-mono text-slate-900">${minH}h</strong></div>
+        <div><span class="text-slate-500">Max Hours:</span> <strong class="font-mono text-slate-900">${maxH}h</strong></div>
+        <div><span class="text-slate-500">Fairness Spread:</span> <strong class="font-mono text-[#2E7D32]">${maxH - minH}h</strong></div>
+      `;
+
+      let st = `<table class="w-full text-xs text-center border-collapse"><thead><tr class="border-b border-slate-200 text-slate-500 font-mono"><th class="py-2 text-left">Officer</th><th class="py-2">Total</th>`;
+      for (let p = 1; p <= posts; p++) st += `<th class="py-2">P${p}</th>`;
+      st += `<th class="py-2 w-32">Share</th></tr></thead><tbody class="divide-y divide-slate-100">`;
+      stats.forEach(s => {
+        const pct = maxH > 0 ? (s.total / maxH) * 100 : 0;
+        st += `<tr>
+          <td class="py-2 text-left"><span style="background:${officerColor(s.name)}" class="inline-block w-6 text-center rounded font-mono font-bold text-slate-900 border border-slate-300/70">${s.name}</span></td>
+          <td class="py-2 font-mono font-semibold text-slate-900">${s.total}h</td>
+          ${s.posts.map(c => `<td class="py-2 font-mono text-slate-600">${c}</td>`).join('')}
+          <td class="py-2"><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div style="width:${pct}%;background:${officerColor(s.name)}" class="h-full border border-slate-300/60 rounded-full"></div></div></td>
+        </tr>`;
+      });
+      st += `</tbody></table>`;
+      document.getElementById('statsTableWrap').innerHTML = st;
+
+      // 4. Objective & Audit
+      const wB = +document.getElementById('wBalance').value || 20;
+      const wC = +document.getElementById('wCoverage').value || 25;
+      const wE = +document.getElementById('wErgo').value || 30;
+      const wP1 = +document.getElementById('wP1').value || 20;
+      const wP4 = +document.getElementById('wP4').value || 15;
+      const rE = +document.getElementById('rErgo').value || 10;
+      const mP1 = Math.max(...stats.map(s => s.posts[0] || 0));
+      const mP4 = posts >= 4 ? Math.max(...stats.map(s => s.posts[3] || 0)) : 0;
+      const objVal = wB * maxH + wB * maxH + wP1 * mP1 + wP4 * mP4 + wC * vacantFlex + wE * ergoE - rE * ergoR;
+
+      document.getElementById('auditWrap').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0]"><div class="text-slate-600">Heuristic Obj</div><div class="font-mono text-lg font-bold text-[#1B5E20]">${objVal.toFixed(1)}</div></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Vacant Flex (--)</div><div class="font-mono text-lg font-bold text-slate-900">${vacantFlex}</div></div>
+          <div class="p-3 rounded-lg bg-rose-50/70 border border-rose-200"><div class="text-rose-800">P1 Transitions (E)</div><div class="font-mono text-lg font-bold text-rose-900">${ergoE}</div></div>
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-emerald-800">P4 Rewards (R)</div><div class="font-mono text-lg font-bold text-emerald-900">${ergoR}</div></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg border border-slate-200 flex items-center justify-between"><span>Mandatory Coverage (P1–P3)</span><span class="font-mono font-semibold ${mandMissing===0?'text-[#2E7D32]':'text-rose-600'}">${mandMissing===0?'PASS':'MISS: '+mandMissing}</span></div>
+          <div class="p-3 rounded-lg border border-slate-200 flex items-center justify-between"><span>Same-Post Rotation (R5)</span><span class="font-mono font-semibold ${samePostViol===0?'text-[#2E7D32]':'text-rose-600'}">${samePostViol===0?'PASS':'VIOL: '+samePostViol}</span></div>
+          <div class="p-3 rounded-lg border border-slate-200 flex items-center justify-between"><span>Max 2 Consec. Hours (Script)</span><span class="font-mono font-semibold ${consec3Viol===0?'text-[#2E7D32]':'text-amber-600'}">${consec3Viol===0?'PASS':consec3Viol+' (Thesis R6)'}</span></div>
+          <div class="p-3 rounded-lg border border-slate-200 flex items-center justify-between"><span>Execution Time</span><span class="font-mono font-semibold text-slate-900">${currentMeta.timeMs} ms</span></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. BENCHMARK DASHBOARD (Table 2 Heatmap + Chart.js)
+    // =========================================================================
+    const TABLE2_DATA = [
+      { label: '5',  vals: ['139', '1074.55', '0.80%', '3.23%', '4.84%', '6.21%', '8.83%', '9.27%', '15.18%', '16.73%'] },
+      { label: '6',  vals: ['33.48', '18.69', '320.97', '551.41', '739.14', '1409.61', '5708.75', '6151.76', '9.60%', '20.58%'] },
+      { label: '7',  vals: ['55.58', '2197.51', '1911.86', '4871.89', '135.51%', '123.28%', '307.67%', '208.80%', '365.92%', '397.91%'] },
+      { label: '8*', vals: ['14.98', '70.05', '222.37', '1261.3', '20%', '2827.42', '6999.61', '200%', '650%', '1.00E+20'] },
+      { label: '9',  vals: ['15.18', '69.47', '157.88', '315.42', '2805.76', '6551.28', '5284.01', '60.32%', '19.30%', '294.44%'] },
+      { label: '10', vals: ['17.33', '8.2', '283.14', '712.49', '5869.94', '11.11%', '4904.54', '22.22%', '46.30%', '39.39%'] },
+      { label: '11', vals: ['22.03', '74.79', '461.14', '1732.62', '747.75', '3.51%', '7.53%', '182.67%', '13.59%', '123.74%'] },
+      { label: '12', vals: ['3.65', '116.97', '392.29', '3450.24', '6.56%', '10.81%', '50%', '14.85%', '35.71%', '200%'] },
+      { label: '13', vals: ['17.21', '82.96', '792.01', '2926.29', '8.50%', '13.13%', '98.76%', '32.50%', '36.13%', '328.01%'] },
+      { label: '14', vals: ['16.07', '91.36', '302.97', '3398.65', '2.67%', '6207.45', '192.86%', '34.91%', '70.27%', '34.47%'] },
+      { label: '15', vals: ['13.41', '13.44', '279.38', '1200.67', '28%', '24.47%', '32.69%', '18.66%', '227.27%', '670.37%'] },
+      { label: '16', vals: ['9.02', '216.58', '660.68', '17.65%', '7.45%', '7.08%', '45.92%', '31.82%', '39.72%', '198.63%'] }
+    ];
+
+    function buildHeatmap() {
+      const tbody = document.getElementById('heatmapBody');
+      tbody.innerHTML = TABLE2_DATA.map(row => `
+        <tr>
+          <td class="p-1.5 text-left font-bold text-slate-900 bg-slate-50 rounded">${row.label}</td>
+          ${row.vals.map((v, di) => {
+            let cls = 'bg-[#DCFCE7] text-emerald-950';
+            let status = 'Optimal';
+            if (v === '1.00E+20') {
+              cls = 'bg-[#0F172A] text-white';
+              status = 'Unbounded / Infinite Gap';
+            } else if (v.endsWith('%')) {
+              const g = parseFloat(v);
+              cls = g < 25 ? 'bg-[#FEF3C7] text-amber-900' : 'bg-[#FECACA] text-rose-900';
+              status = `Timeout Gap (${v})`;
+            } else {
+              const s = parseFloat(v);
+              if (s >= 3600) cls = 'bg-[#15803D] text-white';
+              else if (s >= 600) cls = 'bg-[#22C55E] text-white';
+              else if (s >= 60) cls = 'bg-[#86EFAC] text-emerald-950';
+              status = `Optimal (${s} s / ${(s/60).toFixed(1)} min)`;
+            }
+            return `<td class="hm-cell p-1.5 rounded ${cls}" onmouseenter="document.getElementById('hmReadout').textContent='Officers: ${row.label} · Day ${di+1} · ${status}'">${v}</td>`;
+          }).join('')}
+        </tr>
+      `).join('');
+    }
+
+    let barChartInstance = null;
+    let sweetChartInstance = null;
+
+    function switchBenchView(view) {
+      const hm = document.getElementById('view-bench-heatmap');
+      const ch = document.getElementById('view-bench-charts');
+      const btnHm = document.getElementById('btn-bench-heatmap');
+      const btnCh = document.getElementById('btn-bench-charts');
+      if (view === 'heatmap') {
+        hm.classList.remove('hidden'); ch.classList.add('hidden');
+        btnHm.className = 'px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all';
+        btnCh.className = 'px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      } else {
+        hm.classList.add('hidden'); ch.classList.remove('hidden');
+        btnCh.className = 'px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all';
+        btnHm.className = 'px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        setTimeout(() => { updateBarChart(); buildSweetSpotChart(); }, 40);
+      }
+    }
+
+    function updateBarChart() {
+      const dayIdx = parseInt(document.getElementById('chartDaySelect').value) || 0;
+      const labels = TABLE2_DATA.map(r => r.label);
+      const data = TABLE2_DATA.map(r => r.vals[dayIdx].endsWith('%') ? null : parseFloat(r.vals[dayIdx]));
+      const ctx = document.getElementById('solveTimeChart').getContext('2d');
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: `Day ${dayIdx + 1} Optimal Solve Time (s)`,
+            data,
+            backgroundColor: '#2E7D32',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { title: { display: true, text: 'Officers' }, grid: { display: false } },
+            y: { title: { display: true, text: 'Seconds (s)' }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    function buildSweetSpotChart() {
+      const labels = TABLE2_DATA.map(r => r.label);
+      const values = TABLE2_DATA.map(r => {
+        const v = r.vals[6]; // Day 7
+        return v.endsWith('%') ? Math.min(100, parseFloat(v)) : +(parseFloat(v) / 72).toFixed(1);
+      });
+      const colors = TABLE2_DATA.map(r => r.vals[6].endsWith('%') ? '#EF4444' : '#2E7D32');
+      const ctx = document.getElementById('sweetSpotChart').getContext('2d');
+      if (sweetChartInstance) sweetChartInstance.destroy();
+      sweetChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Day 7 (% of 2h Limit or Gap%)',
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Raw Table 2: ${TABLE2_DATA[ctx.dataIndex].vals[6]}`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: 'Officers' }, grid: { display: false } },
+            y: { title: { display: true, text: 'Relative Scale (%)' }, beginAtZero: true, max: 100 }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. VERBATIM PYTHON SOURCE CODE EXPLORER
+    // =========================================================================
+    const PYTHON_CODE = String.raw`import tkinter as tk
+from tkinter import messagebox, filedialog, ttk
+import csv
+import os
+import threading
+import sys
+import json
+import time
+from pyscipopt import Model, quicksum
+
+# =========================================================================
+# TOOLTIP CLASS (HOVER MESSAGES)
+# =========================================================================
+class ToolTip:
+    def __init__(self, widget, text):
+        self.widget = widget
+        self.text = text
+        self.tip_window = None
+        self.widget.bind("<Enter>", self.show_tip)
+        self.widget.bind("<Leave>", self.hide_tip)
+
+    def show_tip(self, event=None):
+        if self.tip_window or not self.text: return
+        x, y, _cx, cy = self.widget.bbox("insert")
+        x = x + self.widget.winfo_rootx() + 25
+        y = y + cy + self.widget.winfo_rooty() + 25
+        self.tip_window = tw = tk.Toplevel(self.widget)
+        tw.wm_overrideredirect(True)
+        tw.wm_geometry(f"+{x}+{y}")
+        label = tk.Label(tw, text=self.text, justify=tk.LEFT, background="#ffffe0", 
+                         relief=tk.SOLID, borderwidth=1, font=("tahoma", "8", "normal"))
+        label.pack(ipadx=1)
+
+    def hide_tip(self, event=None):
+        if self.tip_window:
+            self.tip_window.destroy()
+            self.tip_window = None
+
+# =========================================================================
+# UTILS & CONFIGURATION
+# =========================================================================
+def get_application_path():
+    if getattr(sys, 'frozen', False): return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+def save_last_config(config_data):
+    path = os.path.join(get_application_path(), "app_config.json")
+    try:
+        with open(path, 'w') as f: json.dump(config_data, f)
+    except: pass 
+
+def load_last_config():
+    path = os.path.join(get_application_path(), "app_config.json")
+    default_config = {
+        "num_people": "7", "num_posts": "5", "num_time_slots": "12", "num_days": "1",
+        "time_limit": "15", 
+        "W_balance": "20", "W_coverage": "25", "W_ergonomic": "30",
+        "W_post1": "20", "W_post4": "15", "R_ergonomic": "10",
+        "closed_posts_list": [], "fixed_assignments_list": [], "output_folder": get_application_path()
+    }
+    if os.path.exists(path):
+        try:
+            with open(path, 'r') as f:
+                loaded = json.load(f)
+                for k, v in default_config.items():
+                    if k not in loaded: loaded[k] = v
+                return loaded
+        except: return default_config
+    return default_config
+
+def generate_person_colors(num_people):
+    colors = {}
+    palette = ["#FFB3BA", "#FFDFBA", "#FFFFBA", "#BAFFC9", "#BAE1FF", "#E6B3FF", "#FFB3E6", "#D4F0F0", "#FFC6FF", "#F0E68C", "#98FB98", "#87CEFA", "#DDA0DD", "#F08080", "#20B2AA"]
+    for i in range(num_people):
+        person_name = chr(65 + i) # Convertido de volta para A, B, C...
+        colors[person_name] = palette[i % len(palette)]
+    colors["--"] = "#FFFFFF"
+    colors["CLOSED"] = "#A9A9A9" # Cor cinza escuro para diferenciar os fechados forçados
+    return colors
+
+HOUR_MAP = {i: f"{i+6:02d}:00" for i in range(1, 17)}
+HOUR_MAP_INV = {v: k for k, v in HOUR_MAP.items()}
+
+# =========================================================================
+# SOLVER LOGIC
+# =========================================================================
+def solve_staff_scheduling(params, update_status_callback):
+    try:
+        # 1. PARAMETER EXTRACTION
+        num_people = int(params["num_people"])
+        num_posts = int(params["num_posts"])
+        num_time_slots = int(params["num_time_slots"])
+        num_days = int(params["num_days"])
+        
+        try:
+            raw_time = params.get("time_limit", "15").strip()
+            time_limit = float(raw_time) if raw_time else 1e20
+        except ValueError:
+            time_limit = 15.0 
+
+        closed_posts_list = params.get("closed_posts_list", [])
+        fixed_assignments_list = params.get("fixed_assignments_list", [])
+        output_folder = params.get("output_folder", get_application_path())
+
+        W_balance = float(params["W_balance"])
+        W_coverage = float(params["W_coverage"])
+        W_ergonomic = float(params["W_ergonomic"])
+        W_post1 = float(params["W_post1"])
+        W_post4 = float(params["W_post4"])
+        R_ergonomic = float(params["R_ergonomic"])
+
+        # 2. INDICES & SETS
+        I = range(num_people)
+        J = range(1, num_posts + 1)
+        T = range(1, num_time_slots + 1)
+        D = range(1, num_days + 1)
+
+        # Initialize Model
+        model = Model("Staff_Optimizer")
+        model.hideOutput()
+
+        # 3. DECISION VARIABLES
+        x = {} 
+        for i in I:
+            for j in J:
+                for t in T:
+                    for d in D: 
+                        x[i, j, t, d] = model.addVar(vtype="B", name=f"x_{i}_{j}_{t}_{d}")
+
+        E = {}
+        R_in = {} 
+        R_out = {}
+        for i in I:
+            for t in range(1, num_time_slots):
+                for d in D:
+                    E[i, t, d] = model.addVar(vtype="B", name=f"E_{i}_{t}_{d}")
+                    R_in[i, t, d] = model.addVar(vtype="B", name=f"R_in_{i}_{t}_{d}")
+                    R_out[i, t, d] = model.addVar(vtype="B", name=f"R_out_{i}_{t}_{d}")
+
+        M, M_day, M_p1, M_p4 = (model.addVar(vtype="C", lb=0) for _ in range(4))
+
+        # 4. OBJECTIVE FUNCTION
+        cost_coverage = W_coverage * quicksum((1 - quicksum(x[i, j, t, d] for i in I)) for d in D for j in [4, 5] if j <= num_posts for t in T)
+        cost_ergon = W_ergonomic * quicksum(E[i, t, d] for d in D for i in I for t in range(1, num_time_slots))
+        reward_ergon = R_ergonomic * quicksum((R_in[i, t, d] + R_out[i, t, d]) for d in D for i in I for t in range(1, num_time_slots))
+
+        model.setObjective(W_balance*M + W_balance*M_day + W_post1*M_p1 + W_post4*M_p4 + cost_coverage + cost_ergon - reward_ergon, "minimize")
+
+        # 5. GENERAL CONSTRAINTS
+        for j in J:
+            for t in T:
+                for d in D: 
+                    model.addCons(quicksum(x[i, j, t, d] for i in I) <= 1)
+        
+        for i in I:
+            for t in T:
+                for d in D: 
+                    model.addCons(quicksum(x[i, j, t, d] for j in J) <= 1)
+            
+            for d in D: 
+                model.addCons(quicksum(x[i, j, t, d] for j in J for t in T) <= M_day)
+            
+            model.addCons(quicksum(x[i, j, t, d] for j in J for t in T for d in D) <= M)
+            
+            if 1 in J: model.addCons(quicksum(x[i, 1, t, d] for t in T for d in D) <= M_p1)
+            if 4 in J: model.addCons(quicksum(x[i, 4, t, d] for t in T for d in D) <= M_p4)
+
+        # Ergonomic Rotation (Cannot work same post twice in a row)
+        for i in I:
+            for j in J:
+                for t in range(1, num_time_slots):
+                    for d in D: 
+                        model.addCons(x[i, j, t, d] + x[i, j, t+1, d] <= 1)
+
+        # Mandatory Post Coverage
+        for j in [1, 2, 3]:
+            if j <= num_posts:
+                for t in T:
+                    for d in D:
+                        if [j, t, d] not in closed_posts_list: 
+                            model.addCons(quicksum(x[i, j, t, d] for i in I) == 1)
+
+        # Maximum Consecutive Hours (Max 2 consecutive hours block)
+        for i in I:
             for d in D:
-                model.addCons(x[i, j, t, d] + x[i, j, t+1, d] &lt;= 1)</code></pre>
-</section>
+                for t in range(1, num_time_slots - 1):
+                    model.addCons(quicksum(x[i, j, t+k, d] for j in J for k in range(3)) <= 2)
 
-<section id="results">
-<h2>How far it scales</h2>
-<p>Benchmarks used 5 posts, 12 hourly slots, no closed posts, and a two hour limit on 2 vCPUs with 4 GB of RAM. For one day, every team of 6 to 16 officers was solved to optimality in under 60 seconds; 5 officers took 139 seconds.</p>
-<div class="scroll"><table>
-<tr><th>Officers</th><th>Time to prove a 7-day roster optimal</th></tr>
-<tr><td>6</td><td>95 min</td></tr>
-<tr><td>8</td><td>117 min</td></tr>
-<tr><td>9</td><td>88 min</td></tr>
-<tr><td>10</td><td>82 min</td></tr>
-</table></div>
-<p style="margin-top:14px">The other team sizes from 5 to 16 reached the time limit on the 7-day horizon.</p>
-</section>
+        # Closed Posts Enforcement
+        for (cp, ct, cd) in closed_posts_list:
+            if cp <= num_posts and ct <= num_time_slots:
+                for i in I: 
+                    model.addCons(x[i, cp, ct, cd] == 0)
 
-<footer id="contact">
-<h2>Get in touch</h2>
-<p><a href="mailto:Luccasmagnabosco@gmail.com">Luccasmagnabosco@gmail.com</a></p>
-</footer>
-</div>
-<script>
-const rows="A-CDF BGHFD CEGH. AFBED C-HBG DFAGE BEFHC D-HAG FACBE GHEDB FDHCA GECAB".split(" ");
-const colors={A:"#FFB3BA",B:"#FFDFBA",C:"#FFFFBA",D:"#BAFFC9",E:"#BAE1FF",F:"#E6B3FF",G:"#FFB3E6",H:"#D4F0F0","-":"#A9A9A9",".":"#FFFFFF"};
-const t=document.getElementById("roster"),cap=document.getElementById("cap");
-t.innerHTML="<tr><th>Time</th>"+[1,2,3,4,5].map(n=>"<th>Post "+n+"</th>").join("")+"</tr>"+rows.map((r,i)=>"<tr><th>"+(i+7)+"h</th>"+[...r].map(c=>"<td>"+(c==="-"||c==="."?'<div style="background:'+colors[c]+';color:#14231c;padding:3px 0">'+(c==="-"?"Closed":"–")+"</div>":'<button data-o="'+c+'" aria-pressed="false" style="background:'+colors[c]+'">'+c+"</button>")+"</td>").join("")+"</tr>").join("");
-let sel=null;
-t.addEventListener("click",e=>{
-const b=e.target.closest("button");if(!b)return;
-sel=sel===b.dataset.o?null:b.dataset.o;
-let n=0;
-t.querySelectorAll("button").forEach(x=>{const on=x.dataset.o===sel;if(on)n++;x.classList.toggle("dim",!!sel&&!on);x.setAttribute("aria-pressed",on)});
-cap.textContent=sel?"Officer "+sel+" works "+n+" of 12 hours. Select the same letter again to show everyone.":"Example roster from the thesis. Select an officer to follow their day.";
-});
-</script>
+        # Fixed Assignments Enforcement
+        for (f_person, f_post, f_time, f_day) in fixed_assignments_list:
+            if f_post <= num_posts and f_time <= num_time_slots and f_person < num_people:
+                model.addCons(x[f_person, f_post, f_time, f_day] == 1)
+
+        # 6. PENALTY & REWARD CONSTRAINTS
+        if 1 in J:
+            for i in I:
+                for t in range(1, num_time_slots):
+                    for d in D:
+                        model.addCons(E[i, t, d] >= quicksum(x[i, j, t, d] for j in J if j != 1) + x[i, 1, t+1, d] - 1)
+                        model.addCons(E[i, t, d] >= x[i, 1, t, d] + quicksum(x[i, j, t+1, d] for j in J if j != 1) - 1)
+
+        if 4 in J:
+            for i in I:
+                for t in range(1, num_time_slots):
+                    for d in D:
+                        model.addCons(R_in[i, t, d] <= quicksum(x[i, j, t, d] for j in J if j != 4))
+                        model.addCons(R_in[i, t, d] <= x[i, 4, t+1, d])
+                        model.addCons(R_out[i, t, d] <= x[i, 4, t, d])
+                        model.addCons(R_out[i, t, d] <= quicksum(x[i, j, t+1, d] for j in J if j != 4))
+
+        # 7. EXECUTION
+        model.setRealParam('limits/time', time_limit)
+        model.optimize()
+
+        if len(model.getSols()) == 0: 
+            return False, "No solution found. Check if fixed assignments conflict with closed posts or rules.", None, None, None, None
+
+        gap = model.getGap()
+        gap_str = "Infinite" if gap >= 1e20 else f"{gap * 100:.2f}%"
+
+        # 8. OUTPUT GENERATION
+        solver_metadata = [
+            {"Metric": "Model Status", "Value": str(model.getStatus())},
+            {"Metric": "Objective Value (Primal Bound)", "Value": f"{model.getObjVal():.2f}"},
+            {"Metric": "Best Possible (Dual Bound)", "Value": f"{model.getDualbound():.2f}"},
+            {"Metric": "Optimality Gap", "Value": gap_str},
+            {"Metric": "Solving Time", "Value": f"{model.getSolvingTime():.2f} seconds"},
+            {"Metric": "B&B Nodes Explored", "Value": str(model.getNNodes())},
+            {"Metric": "LP Iterations", "Value": str(model.getNLPIterations())},
+            {"Metric": "Total Variables", "Value": str(model.getNVars())},
+            {"Metric": "Binary Variables", "Value": str(model.getNBinVars())},
+            {"Metric": "Continuous Variables", "Value": str(model.getNContVars())},
+            {"Metric": "Total Constraints", "Value": str(model.getNConss())}
+        ]
+
+        stats = []
+        for i in I:
+            person_name = chr(65 + i) # Convertido de volta para A, B, C...
+            row = {"Person": person_name, "Total Hours": 0}
+            for j in J: row[f"Post {j}"] = 0
+            for d in D:
+                for t in T:
+                    for j in J:
+                        if model.getVal(x[i, j, t, d]) > 0.5: 
+                            row["Total Hours"] += 1
+                            row[f"Post {j}"] += 1
+            stats.append(row)
+
+        schedule = [["Day", "Time"] + [f"Post {j}" for j in J]]
+        for d in D:
+            for t in T:
+                line = [f"Day {d}", HOUR_MAP.get(t, f"{t+6}:00")]
+                for j in J:
+                    if [j, t, d] in closed_posts_list:
+                        p = "CLOSED"
+                    else:
+                        p = "--"
+                        for i in I:
+                            if model.getVal(x[i, j, t, d]) > 0.5:
+                                p = chr(65 + i) # Convertido de volta para A, B, C...
+                                break
+                    line.append(p)
+                schedule.append(line)
+
+        return True, "Schedule generated successfully!", schedule, generate_person_colors(num_people), stats, solver_metadata
+
+    except Exception as e: 
+        return False, str(e), None, None, None, None
+# =========================================================================
+# MAIN GUI
+# =========================================================================
+class App:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Staff Schedule Generator")
+        self.root.geometry("520x950") 
+        self.root.configure(bg="#f5f5f5")
+        
+        self.last_config = load_last_config()
+        self.closed_posts_list = self.last_config.get("closed_posts_list", [])
+        self.fixed_assignments_list = self.last_config.get("fixed_assignments_list", [])
+        self.entries = {}
+        self.is_running = False
+        self.start_time = 0
+
+        style = ttk.Style()
+        style.configure("TButton", font=("Arial", 10))
+        style.configure("Header.TLabel", font=("Arial", 14, "bold"), foreground="#2e7d32")
+
+        title_label = ttk.Label(root, text="SCHEDULING APP", style="Header.TLabel")
+        title_label.pack(pady=15)
+
+        # Base Settings
+        f1 = ttk.LabelFrame(root, text=" Base Settings ")
+        f1.pack(pady=10, padx=20, fill="x")
+        self.create_input(f1, "People Count:", "num_people", 0)
+        self.create_input(f1, "Post Count:", "num_posts", 1)
+        self.create_input(f1, "Hours per Day:", "num_time_slots", 2)
+        self.create_input(f1, "Day Count:", "num_days", 3)
+        self.create_input(f1, "Time Limit (sec):", "time_limit", 4) 
+
+        # Weights
+        f2 = ttk.LabelFrame(root, text=" Optimization Weights ")
+        f2.pack(pady=10, padx=20, fill="x")
+        self.create_input(f2, "Balance Weight:", "W_balance", 0)
+        self.create_input(f2, "Coverage Weight:", "W_coverage", 1)
+        self.create_input(f2, "Ergonomics Weight:", "W_ergonomic", 2)
+        self.create_input(f2, "Post 1 Load Weight:", "W_post1", 3)
+        self.create_input(f2, "Post 4 Load Weight:", "W_post4", 4)
+        self.create_input(f2, "Ergonomics Reward:", "R_ergonomic", 5)
+
+        # Management
+        f3 = ttk.LabelFrame(root, text=" File & Rule Management ")
+        f3.pack(pady=10, padx=20, fill="x")
+        
+        ttk.Button(f3, text="Manage Closed Posts", command=self.open_closed_posts_window).grid(row=0, column=0, padx=10, pady=5)
+        self.closed_label = ttk.Label(f3, text=f"{len(self.closed_posts_list)} active rules")
+        self.closed_label.grid(row=0, column=1)
+
+        ttk.Button(f3, text="Manage Fixed Assigns", command=self.open_fixed_assignments_window).grid(row=1, column=0, padx=10, pady=5)
+        self.fixed_label = ttk.Label(f3, text=f"{len(self.fixed_assignments_list)} active fixes")
+        self.fixed_label.grid(row=1, column=1)
+
+        self.path_var = tk.StringVar(value=self.last_config.get("output_folder", get_application_path()))
+        ttk.Entry(f3, textvariable=self.path_var, width=35).grid(row=2, column=0, padx=10, pady=10)
+        ttk.Button(f3, text="Browse", command=self.select_folder).grid(row=2, column=1, padx=5)
+
+        # Action Button
+        self.btn_run = tk.Button(root, text="GENERATE SCHEDULE", font=("Arial", 12, "bold"), 
+                                 bg="#2e7d32", fg="white", cursor="hand2", command=self.start_process)
+        self.btn_run.pack(pady=25, padx=50, fill="x")
+
+        # STATUS BAR WITH TIMER
+        self.status = ttk.Label(root, text="Ready.", foreground="gray")
+        self.status.pack(side="bottom", pady=5)
+
+    def create_input(self, frame, label, key, row):
+        ttk.Label(frame, text=label).grid(row=row, column=0, sticky="e", padx=5, pady=3)
+        entry = ttk.Entry(frame); entry.insert(0, str(self.last_config.get(key, ""))); entry.grid(row=row, column=1, sticky="ew", padx=5, pady=3)
+        self.entries[key] = entry
+
+    def select_folder(self):
+        f = filedialog.askdirectory()
+        if f: self.path_var.set(f)
+
+    def open_closed_posts_window(self):
+        win = tk.Toplevel(self.root); win.title("Closed Posts Management"); win.geometry("380x450")
+        f_in = tk.Frame(win); f_in.pack(pady=10)
+        tk.Label(f_in, text="Day:").grid(row=0, column=0); sd = tk.Spinbox(f_in, from_=1, to=31, width=5); sd.grid(row=0, column=1)
+        tk.Label(f_in, text="Post:").grid(row=0, column=2); sp = tk.Spinbox(f_in, from_=1, to=20, width=5); sp.grid(row=0, column=3)
+        cb = ttk.Combobox(win, values=[HOUR_MAP[i] for i in range(1, 17)], state="readonly"); cb.current(0); cb.pack(pady=5)
+        lb = tk.Listbox(win, width=50); lb.pack(pady=5, padx=10)
+        
+        def update_lb():
+            lb.delete(0, tk.END)
+            for p, t, d in self.closed_posts_list:
+                lb.insert(tk.END, f"Day {d} | {HOUR_MAP.get(t)} | Post {p}")
+            self.closed_label.config(text=f"{len(self.closed_posts_list)} active rules")
+            
+        def add(): 
+            self.closed_posts_list.append([int(sp.get()), HOUR_MAP_INV[cb.get()], int(sd.get())])
+            update_lb()
+            
+        def rem(): 
+            for i in reversed(lb.curselection()):
+                self.closed_posts_list.pop(i)
+            update_lb()
+            
+        ttk.Button(win, text="Add Rule", command=add).pack(pady=2)
+        ttk.Button(win, text="Remove Selected", command=rem).pack(pady=2)
+        update_lb()
+
+    def open_fixed_assignments_window(self):
+        win = tk.Toplevel(self.root); win.title("Fixed Assignments Management"); win.geometry("450x450")
+        f_in = tk.Frame(win); f_in.pack(pady=10)
+        
+        tk.Label(f_in, text="Day:").grid(row=0, column=0); sd = tk.Spinbox(f_in, from_=1, to=31, width=5); sd.grid(row=0, column=1)
+        tk.Label(f_in, text="Time:").grid(row=0, column=2)
+        cb = ttk.Combobox(f_in, values=[HOUR_MAP[i] for i in range(1, 17)], state="readonly", width=8); cb.current(0); cb.grid(row=0, column=3)
+        
+        tk.Label(f_in, text="Post:").grid(row=1, column=0); sp = tk.Spinbox(f_in, from_=1, to=20, width=5); sp.grid(row=1, column=1)
+        tk.Label(f_in, text="Person:").grid(row=1, column=2)
+        
+        try: num_people = int(self.entries["num_people"].get())
+        except: num_people = 7
+        
+        # Modificado para listar "A", "B", "C"...
+        cb_person = ttk.Combobox(f_in, values=[chr(65 + i) for i in range(num_people)], state="readonly", width=10)
+        if num_people > 0: cb_person.current(0)
+        cb_person.grid(row=1, column=3)
+
+        lb = tk.Listbox(win, width=60); lb.pack(pady=5, padx=10)
+        
+        def update_lb():
+            lb.delete(0, tk.END)
+            for person_idx, p, t, d in self.fixed_assignments_list:
+                # Mostra a letra na lista
+                lb.insert(tk.END, f"{chr(65 + person_idx)} -> Day {d} | {HOUR_MAP.get(t)} | Post {p}")
+            self.fixed_label.config(text=f"{len(self.fixed_assignments_list)} active fixes")
+            
+        def add():
+            # Converte a letra de volta para índice numérico (A=0, B=1, etc.)
+            person_idx = ord(cb_person.get()) - 65
+            self.fixed_assignments_list.append([person_idx, int(sp.get()), HOUR_MAP_INV[cb.get()], int(sd.get())])
+            update_lb()
+            
+        def rem():
+            for i in reversed(lb.curselection()):
+                self.fixed_assignments_list.pop(i)
+            update_lb()
+            
+        ttk.Button(win, text="Add Fix", command=add).pack(pady=2)
+        ttk.Button(win, text="Remove Selected", command=rem).pack(pady=2)
+        update_lb()
+
+    def update_timer(self):
+        if self.is_running:
+            elapsed = int(time.time() - self.start_time)
+            self.status.config(text=f"Solver is running... Elapsed Time: {elapsed}s")
+            self.root.after(1000, self.update_timer)
+
+    def start_process(self):
+        params = {k: e.get() for k, e in self.entries.items()}
+        params["output_folder"] = self.path_var.get()
+        params["closed_posts_list"] = self.closed_posts_list
+        params["fixed_assignments_list"] = self.fixed_assignments_list
+        save_last_config(params)
+        
+        self.btn_run.config(state="disabled", text="OPTIMIZING...")
+        self.is_running = True
+        self.start_time = time.time()
+        self.update_timer()
+        
+        threading.Thread(target=self.run_thread, args=(params,)).start()
+
+    def run_thread(self, params):
+        ok, msg, sch, cols, stats, metadata = solve_staff_scheduling(params, print)
+        self.root.after(0, lambda: self.finish(ok, msg, sch, cols, stats, metadata))
+
+    def finish(self, ok, msg, sch, cols, stats, metadata):
+        self.is_running = False
+        self.btn_run.config(state="normal", text="GENERATE SCHEDULE")
+        self.status.config(text="Ready.")
+        if ok: messagebox.showinfo("Success", msg); self.show_results(sch, cols, stats, metadata)
+        else: messagebox.showerror("Error", msg)
+
+    def show_results(self, sch_data, colors, stats_data, meta_data):
+        win = tk.Toplevel(self.root); win.title("Optimization Results"); win.geometry("1000x650")
+        nb = ttk.Notebook(win); nb.pack(fill="both", expand=True)
+
+        # Tab 1: Visual Schedule
+        tab1 = tk.Frame(nb); nb.add(tab1, text=" Visual Schedule ")
+        c = tk.Canvas(tab1); s = ttk.Scrollbar(tab1, command=c.yview); f = tk.Frame(c)
+        c.configure(yscrollcommand=s.set); s.pack(side="right", fill="y"); c.pack(fill="both", expand=True)
+        c.create_window((0,0), window=f, anchor="nw")
+        prev_day = None
+        for r_idx, row in enumerate(sch_data):
+            top_margin = 15 if r_idx > 1 and row[0] != prev_day else 0
+            for c_idx, val in enumerate(row):
+                bg = colors.get(val, "#FFF") if c_idx >= 2 else "#eee"
+                tk.Label(f, text=val, bg=bg, width=15, relief="solid", borderwidth=1).grid(row=r_idx, column=c_idx, pady=(top_margin, 0))
+            prev_day = row[0]
+        f.update_idletasks(); c.config(scrollregion=c.bbox("all"))
+
+        # Tab 2: Statistics
+        tab2 = tk.Frame(nb); nb.add(tab2, text=" Work Statistics ")
+        if stats_data:
+            tree = ttk.Treeview(tab2, columns=list(stats_data[0].keys()), show="headings")
+            for col in tree["columns"]: tree.heading(col, text=col); tree.column(col, width=100, anchor="center")
+            for row in stats_data: tree.insert("", "end", values=list(row.values()))
+            tree.pack(fill="both", expand=True)
+
+        # Tab 3: Solver Details
+        tab3 = tk.Frame(nb); nb.add(tab3, text=" Solver Details ")
+        if meta_data:
+            tree_meta = ttk.Treeview(tab3, columns=["Metric", "Value"], show="headings")
+            for col in ["Metric", "Value"]: tree_meta.heading(col, text=col); tree_meta.column(col, width=250)
+            for item in meta_data: tree_meta.insert("", "end", values=(item["Metric"], item["Value"]))
+            tree_meta.pack(pady=20, padx=20, fill="both", expand=True)
+
+if __name__ == "__main__":
+    root = tk.Tk(); app = App(root); root.mainloop()`;
+
+    function highlightPython(code) {
+      const esc = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return esc.replace(/(#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:import|from|as|class|def|return|if|elif|else|for|in|not|and|or|try|except|with|pass|break|None|True|False)\b|\b\d+(?:\.\d+)?\b)/g, (m) => {
+        if (m.startsWith('#')) return `<span class="py-com">${m}</span>`;
+        if (m.startsWith('"') || m.startsWith("'")) return `<span class="py-str">${m}</span>`;
+        if (/^\d/.test(m)) return `<span class="py-num">${m}</span>`;
+        return `<span class="py-kw">${m}</span>`;
+      });
+    }
+
+    function showCodeSection(sec) {
+      const lines = PYTHON_CODE.split('\n');
+      let slice = PYTHON_CODE;
+      if (sec === 'utils') slice = lines.slice(37, 81).join('\n');
+      else if (sec === 'solver') slice = lines.slice(82, 260).join('\n');
+      else if (sec === 'gui') slice = lines.slice(261, 424).join('\n');
+      else if (sec === 'results') slice = lines.slice(425).join('\n');
+
+      document.getElementById('codeDisplay').innerHTML = highlightPython(slice);
+      document.querySelectorAll('.code-sec-btn').forEach(btn => {
+        const match = btn.getAttribute('onclick').includes(`'${sec}'`);
+        btn.className = match
+          ? 'code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white transition-colors'
+          : 'code-sec-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors';
+      });
+    }
+
+    function copySourceCode() {
+      copyText(PYTHON_CODE, 'Full Python script copied!');
+    }
+
+    function downloadSourceCode() {
+      const blob = new Blob([PYTHON_CODE], { type: 'text/x-python;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'staff_scheduler.py';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloading staff_scheduler.py');
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initRuleSelects();
+      filterConstraints('all');
+      loadThesisTable1();
+      buildHeatmap();
+      showCodeSection('full');
+      renderMath();
+      setTimeout(renderMath, 600);
+    });
+  </script>
 </body>
 </html>
