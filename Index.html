@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luccas Magnabosco Salkovski, projects</title>
+<meta name="claude:search" content="Project portfolio of Luccas Magnabosco Salkovski. It presents a thesis and Python app for law enforcement shift scheduling with integer programming, with an interactive example roster. Clean layout with a colour-coded schedule grid.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#14231c;--soft:#52645b;--line:#d5ded9;--green:#256b2a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101915;--card:#18241f;--ink:#e8f0eb;--soft:#a3b5ab;--line:#2d3e35;--green:#7ecb83;--on:#0f1d12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101915;--card:#18241f;--ink:#e8f0eb;--soft:#a3b5ab;--line:#2d3e35;--green:#7ecb83;--on:#0f1d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 22px}
+a{color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0}
+nav a{text-decoration:none;margin-left:20px;color:var(--ink)}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+h2{font-size:1.8rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+h3{font-size:1.1rem;margin:0 0 4px}
+p{max-width:68ch;color:var(--soft);margin:0 0 14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:40px 0 60px}
+.btn{display:inline-block;background:var(--green);color:var(--on);padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border:1px solid var(--line)}
+#roster td{background:var(--card);padding:0}
+#roster button{all:unset;display:block;width:100%;text-align:center;cursor:pointer;color:#14231c;font-weight:700;padding:3px 0}
+#roster button:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+#roster .dim{opacity:.15}
+figcaption{font-size:.9rem;color:var(--soft);margin-top:10px;min-height:3em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:28px}
+.cols div{border-top:3px solid var(--green);padding-top:12px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;overflow-x:auto;font-size:.85rem}
+footer{padding:36px 0;border-top:1px solid var(--line)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><strong>Luccas Magnabosco Salkovski</strong><span><a href="#thesis">Thesis</a><a href="#app">App</a><a href="#results">Results</a><a href="#contact">Contact</a></span></nav>
+
+<header class="hero">
+<div>
+<h1>Fairer shift rosters, built with optimization</h1>
+<p>My production engineering thesis at the Federal University of Paraná (UFPR): an integer programming model and desktop app that schedule law enforcement officers hour by hour across work posts.</p>
+<a class="btn" href="#thesis">Explore the project</a>
+</div>
+<figure style="margin:0">
+<div class="scroll"><table id="roster" aria-label="Example daily roster"></table></div>
+<figcaption id="cap" aria-live="polite">Example roster from the thesis. Select an officer to follow their day.</figcaption>
+</figure>
+</header>
+
+<section id="thesis">
+<h2>Mathematical Modeling High-Frequency Work-Rest Cycles in Law Enforcement Scheduling</h2>
+<p>With Alexandre Checoli Choueiri, Department of Production Engineering, UFPR.</p>
+<p>Most scheduling research assigns 8 or 12 hour shifts and days off. This work looks inside the shift: who stands at which post each hour, when rotations are fast and some posts are more tiring than others.</p>
+<div class="cols">
+<div><h3>Coverage</h3><p>Mandatory posts stay staffed unless closed. Flexible posts can be left empty when the team is short.</p></div>
+<div><h3>Ergonomics</h3><p>Nobody takes the same post two hours in a row, consecutive work is limited, and demanding transitions are penalized.</p></div>
+<div><h3>Fairness</h3><p>The objective balances total hours, daily hours and time spent on specific posts.</p></div>
+</div>
+</section>
+
+<section id="app">
+<h2>The scheduling app</h2>
+<p>A Python desktop tool, so people with no solver experience can generate a roster. It uses Tkinter for the interface and PySCIPOpt (SCIP) for optimization.</p>
+<div class="cols">
+<div><h3>Set up the day</h3><p>Choose team size, posts, hours, days, time limit and the weight of each goal.</p></div>
+<div><h3>Handle surprises</h3><p>Close posts at given times or lock a particular officer into a slot.</p></div>
+<div><h3>Read the result</h3><p>A colour-coded schedule, hours per officer and per post, and solver details such as the optimality gap.</p></div>
+</div>
+<h3 style="margin-top:32px">From the model: no repeated post</h3>
+<pre><code>for i in I:
+    for j in J:
+        for t in range(1, num_time_slots):
+            for d in D:
+                model.addCons(x[i, j, t, d] + x[i, j, t+1, d] &lt;= 1)</code></pre>
+</section>
+
+<section id="results">
+<h2>How far it scales</h2>
+<p>Benchmarks used 5 posts, 12 hourly slots, no closed posts, and a two hour limit on 2 vCPUs with 4 GB of RAM. For one day, every team of 6 to 16 officers was solved to optimality in under 60 seconds; 5 officers took 139 seconds.</p>
+<div class="scroll"><table>
+<tr><th>Officers</th><th>Time to prove a 7-day roster optimal</th></tr>
+<tr><td>6</td><td>95 min</td></tr>
+<tr><td>8</td><td>117 min</td></tr>
+<tr><td>9</td><td>88 min</td></tr>
+<tr><td>10</td><td>82 min</td></tr>
+</table></div>
+<p style="margin-top:14px">The other team sizes from 5 to 16 reached the time limit on the 7-day horizon.</p>
+</section>
+
+<footer id="contact">
+<h2>Get in touch</h2>
+<p><a href="mailto:Luccasmagnabosco@gmail.com">Luccasmagnabosco@gmail.com</a></p>
+</footer>
+</div>
+<script>
+const rows="A-CDF BGHFD CEGH. AFBED C-HBG DFAGE BEFHC D-HAG FACBE GHEDB FDHCA GECAB".split(" ");
+const colors={A:"#FFB3BA",B:"#FFDFBA",C:"#FFFFBA",D:"#BAFFC9",E:"#BAE1FF",F:"#E6B3FF",G:"#FFB3E6",H:"#D4F0F0","-":"#A9A9A9",".":"#FFFFFF"};
+const t=document.getElementById("roster"),cap=document.getElementById("cap");
+t.innerHTML="<tr><th>Time</th>"+[1,2,3,4,5].map(n=>"<th>Post "+n+"</th>").join("")+"</tr>"+rows.map((r,i)=>"<tr><th>"+(i+7)+"h</th>"+[...r].map(c=>"<td>"+(c==="-"||c==="."?'<div style="background:'+colors[c]+';color:#14231c;padding:3px 0">'+(c==="-"?"Closed":"–")+"</div>":'<button data-o="'+c+'" aria-pressed="false" style="background:'+colors[c]+'">'+c+"</button>")+"</td>").join("")+"</tr>").join("");
+let sel=null;
+t.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+sel=sel===b.dataset.o?null:b.dataset.o;
+let n=0;
+t.querySelectorAll("button").forEach(x=>{const on=x.dataset.o===sel;if(on)n++;x.classList.toggle("dim",!!sel&&!on);x.setAttribute("aria-pressed",on)});
+cap.textContent=sel?"Officer "+sel+" works "+n+" of 12 hours. Select the same letter again to show everyone.":"Example roster from the thesis. Select an officer to follow their day.";
+});
+</script>
+</body>
+</html>
